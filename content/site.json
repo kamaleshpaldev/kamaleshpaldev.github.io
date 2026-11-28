@@ -1,18 +1,25 @@
 {
   "siteUrl": "https://kamaleshpaldev.github.io",
   "locale": "en_IN",
-  "themeColor": "#0b0d10",
+  "themeColor": "#05070b",
   "seo": {
-    "title": "Kamalesh Pal | Computer Science Student & Software Developer",
-    "description": "Official portfolio of Kamalesh Pal, a first-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges practicing DSA in C++ and building full-stack software projects.",
-    "ogTitle": "Kamalesh Pal — Computer Science Student & Developer",
-    "ogDescription": "First-year B.Tech CSE student at Chandigarh Group of Colleges focused on DSA in C++, Linux workflows, and practical full-stack software projects.",
+    "title": "Kamalesh Pal (kamaleshpaldev) | CS Student & Developer",
+    "description": "Kamalesh Pal (kamaleshpaldev) is a B.Tech CSE student at CGC Punjab practicing C++ DSA and building full-stack web projects. Explore work and notes.",
+    "ogTitle": "Kamalesh Pal (kamaleshpaldev) | CS Student & Developer",
+    "ogDescription": "First-year B.Tech Computer Science student at Chandigarh Group of Colleges practicing C++ DSA and building full-stack web projects.",
     "ogImage": "https://kamaleshpaldev.github.io/assets/images/og-card.png",
-    "ogImageAlt": "Kamalesh Pal — Computer Science Student, DSA in C++, and Full-Stack Projects"
+    "ogImageAlt": "Kamalesh Pal — CSE Student | C++ DSA | Full-Stack Builds"
   },
   "person": {
     "name": "Kamalesh Pal",
+    "firstName": "Kamalesh",
+    "lastName": "Pal",
     "handle": "kamaleshpaldev",
+    "alternateNames": [
+      "kamaleshpaldev",
+      "Kamalesh Pal Dev"
+    ],
+    "jobTitle": "Computer Science Student",
     "roleShort": "B.Tech CSE Student",
     "college": "Chandigarh Group of Colleges",
     "location": "Punjab, India",
@@ -21,14 +28,13 @@
     "email": "kamalesh.pal.dev@gmail.com",
     "photoWebp": "assets/images/kamalesh-pal.webp",
     "photoPng": "assets/images/kamalesh-pal.png",
-    "photoAlt": "Portrait of Kamalesh Pal, Computer Science Engineering student",
+    "photoAlt": "Kamalesh Pal (Kamalesh Pal Dev), B.Tech CSE student",
     "knowsAbout": [
       "C++",
       "Data Structures and Algorithms",
       "Software Development",
-      "Python",
       "Linux",
-      "Web Development"
+      "Git"
     ]
   },
   "social": {
@@ -48,7 +54,9 @@
     "eyebrow": "B.Tech CSE · Chandigarh Group of Colleges",
     "headline": "Kamalesh Pal",
     "identityLine": "Computer Science student. DSA in C++. Building real software.",
-    "intro": "First-year Computer Science Engineering student focused on problem solving in C++, daily Linux workflows, and shipping practical full-stack projects. Working steadily toward strong software engineering fundamentals and competitive internships.",
+    "intro": "First-year Computer Science Engineering student focused on problem solving in C++, daily Linux workflows, and shipping practical full-stack web projects. Working steadily toward strong software engineering fundamentals and competitive internships.",
+    "atAGlanceLabel": "At a glance",
+    "atAGlance": "Kamalesh Pal (GitHub: kamaleshpaldev, also found as Kamalesh Pal Dev) is a first-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India. He practices data structures and algorithms in C++, builds full-stack web projects, and works daily with Linux and Git.",
     "metaTags": [
       "C++ & DSA",
       "Full-Stack Web",
@@ -59,7 +67,7 @@
     "heading": "About",
     "paragraphs": [
       "I am a first-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab. I enjoy understanding how software works beneath the surface and building strong fundamentals before chasing shortcuts.",
-      "Right now, most of my time goes into developing problem-solving depth through Data Structures and Algorithms in C++, alongside shipping practical full-stack web applications—including client work. I build on foundations in Python, Git, and CS50, and I learn best by writing code, breaking things, debugging them, and documenting what I figure out in public."
+      "Right now, most of my time goes into developing problem-solving depth through Data Structures and Algorithms in C++, alongside shipping practical full-stack web tech—including client work. I build on foundations in Python, Git, and CS50, and I learn best by writing code, breaking things, debugging them, and documenting what I figure out in public."
     ],
     "facts": [
       {
@@ -72,11 +80,34 @@
       },
       {
         "label": "Primary Focus",
-        "value": "DSA in C++ & Software Engineering"
+        "value": "DSA in C++ & Software Development"
       },
       {
         "label": "Foundations",
         "value": "Python, Git, Linux, CS50"
+      }
+    ],
+    "qaHeading": "About Kamalesh Pal",
+    "qa": [
+      {
+        "question": "Who is Kamalesh Pal?",
+        "answer": "Kamalesh Pal (kamaleshpaldev) is a first-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab, India, focused on C++ DSA and practical full-stack software development."
+      },
+      {
+        "question": "What does Kamalesh Pal work on?",
+        "answer": "He practices data structures and algorithms in C++ in his public dsa-cpp repository, documents Linux workflows, and builds full-stack web projects—including a live client coaching platform built with AI-assisted development (private repository)."
+      },
+      {
+        "question": "Where does Kamalesh Pal study?",
+        "answer": "He studies B.Tech Computer Science Engineering at Chandigarh Group of Colleges (CGC), Punjab, India."
+      },
+      {
+        "question": "Where can I see Kamalesh Pal's code?",
+        "answer": "His public code and DSA solutions are on GitHub at github.com/kamaleshpaldev, and his engineering write-ups are published on LinkedIn and linked in the Writing section of this site."
+      },
+      {
+        "question": "How can I contact Kamalesh Pal?",
+        "answer": "You can email him at kamalesh.pal.dev@gmail.com or connect through his GitHub and LinkedIn profiles."
       }
     ]
   },
@@ -117,7 +148,6 @@
   },
   "contact": {
     "heading": "Contact",
-    "intro": "Open to connecting with fellow students, engineers, hackathon teammates, and teams offering learning or internship opportunities."
+    "intro": "Open to connecting with fellow students, developers, hackathon teammates, and teams offering learning or internship opportunities."
   }
 }
-

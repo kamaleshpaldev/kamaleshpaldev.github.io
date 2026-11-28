@@ -6,12 +6,15 @@
   <title>{{SEO_TITLE}}</title>
   <meta name="description" content="{{SEO_DESCRIPTION}}">
   <meta name="author" content="{{PERSON_NAME}}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="{{THEME_COLOR}}">
   <link rel="canonical" href="{{SITE_URL}}/">
 
   <!-- Open Graph / Social -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="{{FIRST_NAME}}">
+  <meta property="profile:last_name" content="{{LAST_NAME}}">
+  <meta property="profile:username" content="{{HANDLE}}">
   <meta property="og:site_name" content="{{PERSON_NAME}}">
   <meta property="og:locale" content="{{LOCALE}}">
   <meta property="og:url" content="{{SITE_URL}}/">
@@ -29,20 +32,22 @@
   <meta name="twitter:image" content="{{OG_IMAGE}}">
   <meta name="twitter:image:alt" content="{{OG_IMAGE_ALT}}">
 
-  <!-- Icons -->
+  <!-- Icons & Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts: Inter & JetBrains Mono with graceful system fallback -->
+  <!-- Preload hero portrait & lean web fonts for fast mobile LCP/FCP -->
+  <link rel="preload" as="image" href="assets/images/kamalesh-pal.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Structured Data (Schema.org Person + WebSite) -->
+  <!-- Structured Data (Schema.org WebSite, ProfilePage, Person, ItemList) -->
   <script type="application/ld+json">
 {{JSON_LD}}
   </script>
@@ -51,10 +56,14 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress-bar"></span></div>
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="{{PERSON_NAME}} — Home">
         <span class="brand-mark" aria-hidden="true">KP<span class="brand-dot">.</span></span>
-        <span class="brand-name">{{PERSON_NAME}}</span>
+        <span class="brand-text">
+          <span class="brand-name">{{PERSON_NAME}}</span>
+          <span class="brand-handle">~/{{HANDLE}}</span>
+        </span>
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
@@ -63,21 +72,28 @@
           <li><a href="#exploring" class="nav-link">Focus</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#problem-solving" class="nav-link">DSA</a></li>
-          <li><a href="#notes" class="nav-link">Notes</a></li>
+          <li><a href="#writing" class="nav-link">Writing</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="Open navigation menu"
-      >
-        <span class="menu-toggle-bar" aria-hidden="true"></span>
-        <span class="menu-toggle-bar" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <a href="https://github.com/kamaleshpaldev" class="header-gh" target="_blank" rel="me noopener noreferrer" aria-label="Kamalesh Pal GitHub profile">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
@@ -87,20 +103,20 @@
           <li><a href="#exploring" class="mobile-nav-link">Currently Exploring</a></li>
           <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
           <li><a href="#problem-solving" class="mobile-nav-link">Problem Solving</a></li>
-          <li><a href="#notes" class="mobile-nav-link">Technical Notes</a></li>
+          <li><a href="#writing" class="mobile-nav-link">Writing</a></li>
           <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
         </ul>
       </div>
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="page-frame">
     {{HERO_SECTION}}
     {{ABOUT_SECTION}}
     {{EXPLORING_SECTION}}
     {{PROJECTS_SECTION}}
     {{DSA_SECTION}}
-    {{NOTES_SECTION}}
+    {{WRITING_SECTION}}
     {{CONTACT_SECTION}}
   </main>
 
@@ -109,4 +125,3 @@
   <script src="js/main.js" defer></script>
 </body>
 </html>
-

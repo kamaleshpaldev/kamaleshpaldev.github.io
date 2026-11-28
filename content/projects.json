@@ -15,8 +15,7 @@
       "Supabase Auth",
       "Razorpay"
     ],
-    "liveUrl": "",
-    "liveUrlPlaceholderLabel": "Live link pending client approval"
+    "liveUrl": ""
   },
   "repositories": [
     {

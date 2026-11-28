@@ -16,7 +16,7 @@ Official personal website for **Kamalesh Pal** (`kamaleshpaldev`), deployed on G
 │   ├── site.json             # Personal info, SEO metadata, social links, Currently Exploring
 │   ├── projects.json         # Client Coaching Platform case study + selected GitHub repos
 │   ├── dsa.json              # Problem Solving section + editable DSA topics checklist
-│   └── notes.json            # Technical Notes (add articles here anytime)
+│   └── writing.mjs           # Writing section LinkedIn posts (newest first, max 5)
 ├── assets/
 │   ├── images/
 │   │   ├── kamalesh-pal.webp # Optimized circular portrait (WebP, ~24 KB)
@@ -68,7 +68,7 @@ Edit **`content/site.json`** (`seo`, `person`, `social`, `hero`, `about`, `explo
 
 ### 2. Update Projects or Add the Client Platform Live URL
 Edit **`content/projects.json`**:
-- To add the client coaching platform's live URL **after client approval**, set `"liveUrl": "https://example.com"` inside `clientCaseStudy`. The placeholder badge will automatically turn into a clickable `Visit Live Site` link.
+- To add the client coaching platform's live URL **after client approval**, set `"liveUrl": "https://example.com"` inside `clientCaseStudy`. A clickable `Visit Live Site` link will appear automatically.
 - To add, reorder, or edit public repositories, update the `repositories` array.
 
 ### 3. Update DSA Topics Checklist or Add a Real Solved Count
@@ -76,22 +76,19 @@ Edit **`content/dsa.json`**:
 - Change any topic's `"status"` between `"done"`, `"in_progress"`, and `"planned"`.
 - If you want to show a verified solved problem count later, replace `"solvedCount": null` with an integer (for example `"solvedCount": 120`).
 
-### 4. Publish Technical Notes / Articles
-Edit **`content/notes.json`** and add objects to the `articles` array:
+### 4. Add a New LinkedIn Post to Writing
+Edit **`content/writing.mjs`** and copy one post object to the **top** of the `posts` array (newest first; at most 5 are shown):
 
-```json
+```js
 {
-  "title": "Catching a Signed-URL Expiry Bug in Cloudflare R2",
-  "date": "2026-12-05",
-  "dateDisplay": "Dec 5, 2026",
-  "readTime": "4 min read",
-  "summary": "Why passing an expiry duration as a string instead of a number kept signed URLs valid indefinitely, and how staged testing prevents silent bugs.",
-  "url": "https://github.com/kamaleshpaldev/...",
-  "tags": ["Cloudflare R2", "Debugging", "Backend"]
+  category: 'Build log',
+  title: 'Shipping a coaching platform for a client',
+  summary: "Stack choices, what AI-assisted development did and didn't do, and why I now test after every stage.",
+  url: 'https://lnkd.in/p/gBPXhu9J'
 }
 ```
 
-Once `articles` has at least one item, the empty state automatically switches to the published notes list.
+If `posts` is empty (`[]`), the section displays a single clean line linking to your LinkedIn profile.
 
 ### 5. Replace Your Profile Photo
 Replace `assets/images/kamalesh-pal.webp` and `assets/images/kamalesh-pal.png` with a square circularly-masked portrait (recommended `400x400`, WebP under 50 KB) and keep the same filenames.

@@ -2,7 +2,8 @@
  * Minimal progressive-enhancement script for Kamalesh Pal's portfolio.
  * - Mobile navigation toggle (with Escape & link-click close)
  * - Subtle section scroll reveals (respecting prefers-reduced-motion)
- * - Active section indicator in desktop nav
+ * - Active section indicator & top reading-progress hairline
+ * - Subtle pointer-follow spotlight on desktop cards
  * - Accessible one-click email copy with reliable fallback
  * - Auto-updated copyright year
  */
@@ -87,45 +88,87 @@
     window.addEventListener('hashchange', revealIfInView);
   }
 
-  // 4. Active navigation link tracking
+  // 4. Active navigation link tracking + top scroll progress hairline
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const progressBar = document.getElementById('scroll-progress-bar');
   const sections = navLinks
     .map((link) => link.getAttribute('href'))
     .filter((href) => href && href.startsWith('#'))
     .map((href) => document.getElementById(href.slice(1)))
     .filter(Boolean);
 
-  if (sections.length) {
-    const updateActiveNav = () => {
-      if (window.scrollY < 140) {
-        navLinks.forEach((link) => {
-          link.classList.remove('is-active');
-          link.removeAttribute('aria-current');
-        });
-        return;
-      }
+  let scrollTicking = false;
+  const updateOnScroll = () => {
+    scrollTicking = false;
 
-      const marker = window.scrollY + 140;
-      let activeId = '';
+    if (progressBar) {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct =
+        scrollable > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
+          : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    if (!sections.length) return;
+    if (window.scrollY < 140) {
+      navLinks.forEach((link) => {
+        link.classList.remove('is-active');
+        link.removeAttribute('aria-current');
+      });
+      return;
+    }
+
+    const marker = window.scrollY + 140;
+    let activeId = '';
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 40;
+
+    if (atBottom) {
+      activeId = sections[sections.length - 1].id;
+    } else {
       for (const section of sections) {
         if (section.offsetTop <= marker) {
           activeId = section.id;
         }
       }
+    }
 
-      navLinks.forEach((link) => {
-        const isMatch = activeId && link.getAttribute('href') === `#${activeId}`;
-        link.classList.toggle('is-active', Boolean(isMatch));
-        if (isMatch) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+    navLinks.forEach((link) => {
+      const isMatch = activeId && link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('is-active', Boolean(isMatch));
+      if (isMatch) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    },
+    { passive: true }
+  );
+  updateOnScroll();
+
+  // 5. Subtle pointer-follow spotlight on interactive cards (desktop fine pointer only)
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (!prefersReducedMotion && hasFinePointer) {
+    document.querySelectorAll('[data-spotlight]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
       });
-    };
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
+    });
   }
 
-  // 5. Accessible copy-email button with reliable fallback
+  // 6. Accessible copy-email button with reliable fallback
   const copyBtn = document.querySelector('[data-copy-email]');
   const copyStatus = document.getElementById('copy-status');
 
