@@ -1,0 +1,56 @@
+{
+  "heading": "Problem Solving",
+  "repoName": "dsa-cpp",
+  "repoUrl": "https://github.com/kamaleshpaldev/dsa-cpp",
+  "summary": "I practice Data Structures and Algorithms in C++ to build reliable algorithmic thinking. Every committed solution includes the reasoning behind the approach along with time and space complexity analysis.",
+  "solvedCount": null,
+  "solvedCountNote": "Optional: replace null above with a real verified integer (e.g., 75) when you want a count displayed.",
+  "workflow": [
+    "Write clean C++ implementations from first principles",
+    "Document the approach before optimizing",
+    "Record time and space complexity for every solution"
+  ],
+  "topics": [
+    {
+      "name": "C++ Fundamentals & Basic Math",
+      "status": "done"
+    },
+    {
+      "name": "Loops & Pattern Logic",
+      "status": "done"
+    },
+    {
+      "name": "C++ STL Essentials",
+      "status": "in_progress"
+    },
+    {
+      "name": "Arrays & Strings",
+      "status": "in_progress"
+    },
+    {
+      "name": "Hashing & Frequency Maps",
+      "status": "in_progress"
+    },
+    {
+      "name": "Two Pointers & Sliding Window",
+      "status": "in_progress"
+    },
+    {
+      "name": "Sorting & Binary Search",
+      "status": "planned"
+    },
+    {
+      "name": "Recursion & Backtracking",
+      "status": "planned"
+    },
+    {
+      "name": "Linked Lists, Stacks & Queues",
+      "status": "planned"
+    },
+    {
+      "name": "Trees, Graphs & Dynamic Programming",
+      "status": "planned"
+    }
+  ]
+}
+

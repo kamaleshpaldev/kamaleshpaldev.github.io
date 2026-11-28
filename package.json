@@ -1,0 +1,15 @@
+{
+  "name": "kamaleshpaldev-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal developer portfolio for Kamalesh Pal (kamaleshpaldev.github.io)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/build.mjs && python3 -m http.server 4173 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

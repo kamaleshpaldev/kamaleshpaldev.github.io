@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamalesh Pal | Computer Science Student &amp; Software Developer</title>
+  <meta name="description" content="Official portfolio of Kamalesh Pal, a first-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges practicing DSA in C++ and building full-stack software projects.">
+  <meta name="author" content="Kamalesh Pal">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="canonical" href="https://kamaleshpaldev.github.io/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kamalesh Pal">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://kamaleshpaldev.github.io/">
+  <meta property="og:title" content="Kamalesh Pal — Computer Science Student &amp; Developer">
+  <meta property="og:description" content="First-year B.Tech CSE student at Chandigarh Group of Colleges focused on DSA in C++, Linux workflows, and practical full-stack software projects.">
+  <meta property="og:image" content="https://kamaleshpaldev.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kamalesh Pal — Computer Science Student, DSA in C++, and Full-Stack Projects">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kamalesh Pal — Computer Science Student &amp; Developer">
+  <meta name="twitter:description" content="First-year B.Tech CSE student at Chandigarh Group of Colleges focused on DSA in C++, Linux workflows, and practical full-stack software projects.">
+  <meta name="twitter:image" content="https://kamaleshpaldev.github.io/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="Kamalesh Pal — Computer Science Student, DSA in C++, and Full-Stack Projects">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts: Inter & JetBrains Mono with graceful system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured Data (Schema.org Person + WebSite) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kamaleshpaldev.github.io/#person",
+          "name": "Kamalesh Pal",
+          "url": "https://kamaleshpaldev.github.io/",
+          "image": "https://kamaleshpaldev.github.io/assets/images/kamalesh-pal.png",
+          "email": "mailto:kamalesh.pal.dev@gmail.com",
+          "jobTitle": "Computer Science Engineering Student",
+          "description": "First-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges practicing Data Structures and Algorithms in C++ and building software development projects.",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Chandigarh Group of Colleges",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Punjab",
+              "addressCountry": "IN"
+            }
+          },
+          "sameAs": [
+            "https://github.com/kamaleshpaldev",
+            "https://www.linkedin.com/in/kamaleshpal-cse/"
+          ],
+          "knowsAbout": [
+            "C++",
+            "Data Structures and Algorithms",
+            "Software Development",
+            "Python",
+            "Linux",
+            "Web Development"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kamaleshpaldev.github.io/#website",
+          "url": "https://kamaleshpaldev.github.io/",
+          "name": "Kamalesh Pal",
+          "description": "Official portfolio of Kamalesh Pal, a first-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges practicing DSA in C++ and building full-stack software projects.",
+          "publisher": {
+            "@id": "https://kamaleshpaldev.github.io/#person"
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kamalesh Pal — Home">
+        <span class="brand-mark" aria-hidden="true">KP<span class="brand-dot">.</span></span>
+        <span class="brand-name">Kamalesh Pal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#exploring" class="nav-link">Focus</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#problem-solving" class="nav-link">DSA</a></li>
+          <li><a href="#notes" class="nav-link">Notes</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#exploring" class="mobile-nav-link">Currently Exploring</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#problem-solving" class="mobile-nav-link">Problem Solving</a></li>
+          <li><a href="#notes" class="mobile-nav-link">Technical Notes</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy hero-enter">
+          <p class="eyebrow">B.Tech CSE · Chandigarh Group of Colleges</p>
+          <h1 id="hero-title" class="hero-title">Kamalesh Pal</h1>
+          <p class="hero-identity">Computer Science student. DSA in C++. Building real software.</p>
+          <p class="hero-intro">First-year Computer Science Engineering student focused on problem solving in C++, daily Linux workflows, and shipping practical full-stack projects. Working steadily toward strong software engineering fundamentals and competitive internships.</p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact</a>
+          </div>
+
+          <div class="hero-links" aria-label="External profiles">
+            <a href="https://github.com/kamaleshpaldev" class="text-link" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+              <span>GitHub</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/kamaleshpal-cse/" class="text-link" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              <span>LinkedIn</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a href="mailto:kamalesh.pal.dev@gmail.com" class="text-link">
+              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span>kamalesh.pal.dev@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-aside hero-enter hero-enter-delay">
+          <figure class="portrait-frame">
+            <div class="portrait-ring">
+              <picture>
+                <source srcset="assets/images/kamalesh-pal.webp" type="image/webp">
+                <img
+                  src="assets/images/kamalesh-pal.png"
+                  alt="Portrait of Kamalesh Pal, Computer Science Engineering student"
+                  width="200"
+                  height="200"
+                  class="portrait-img"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+              </picture>
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="portrait-location">Punjab, India</span>
+              <ul class="hero-tags" aria-label="Primary areas of interest">
+                <li class="hero-tag">C++ &amp; DSA</li>
+          <li class="hero-tag">Full-Stack Web</li>
+          <li class="hero-tag">Linux &amp; Git</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="section reveal" aria-labelledby="about-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <p class="section-index" aria-hidden="true">01</p>
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+
+        <div class="section-body">
+          <div class="prose">
+            <p>I am a first-year B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab. I enjoy understanding how software works beneath the surface and building strong fundamentals before chasing shortcuts.</p>
+          <p>Right now, most of my time goes into developing problem-solving depth through Data Structures and Algorithms in C++, alongside shipping practical full-stack web applications—including client work. I build on foundations in Python, Git, and CS50, and I learn best by writing code, breaking things, debugging them, and documenting what I figure out in public.</p>
+          </div>
+
+          <dl class="facts-grid">
+            <div class="fact-item">
+            <dt class="fact-label">Education</dt>
+            <dd class="fact-value">B.Tech CSE (First Year)</dd>
+          </div>
+          <div class="fact-item">
+            <dt class="fact-label">Institution</dt>
+            <dd class="fact-value">Chandigarh Group of Colleges, Punjab</dd>
+          </div>
+          <div class="fact-item">
+            <dt class="fact-label">Primary Focus</dt>
+            <dd class="fact-value">DSA in C++ &amp; Software Engineering</dd>
+          </div>
+          <div class="fact-item">
+            <dt class="fact-label">Foundations</dt>
+            <dd class="fact-value">Python, Git, Linux, CS50</dd>
+          </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section id="exploring" class="section reveal" aria-labelledby="exploring-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <p class="section-index" aria-hidden="true">02</p>
+          <h2 id="exploring-heading" class="section-title">Currently Exploring</h2>
+          <p class="section-desc">A straightforward snapshot of what I use daily, what I am actively studying, and what I am exploring next.</p>
+        </div>
+
+        <div class="section-body">
+          <div class="exploring-grid">
+            <div class="exploring-column">
+            <h3 class="exploring-heading">Actively using</h3>
+            <ul class="exploring-list">
+              <li>C++ for problem solving</li>
+              <li>Git &amp; GitHub workflows</li>
+              <li>Linux environment &amp; shell</li>
+              <li>HTML, CSS &amp; JavaScript</li>
+              <li>Python fundamentals</li>
+            </ul>
+          </div>
+          <div class="exploring-column">
+            <h3 class="exploring-heading">Learning</h3>
+            <ul class="exploring-list">
+              <li>Core DSA patterns in C++</li>
+              <li>C++ Standard Template Library (STL)</li>
+              <li>Time &amp; space complexity analysis</li>
+              <li>Full-stack application fundamentals</li>
+              <li>Computer science foundations (CS50)</li>
+            </ul>
+          </div>
+          <div class="exploring-column">
+            <h3 class="exploring-heading">Exploring</h3>
+            <ul class="exploring-list">
+              <li>Backend APIs &amp; auth flows</li>
+              <li>Cloud object storage &amp; signed URLs</li>
+              <li>Structured testing &amp; debugging habits</li>
+              <li>Clean code &amp; maintainable architecture</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="section reveal" aria-labelledby="projects-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <p class="section-index" aria-hidden="true">03</p>
+          <h2 id="projects-heading" class="section-title">Selected Work</h2>
+          <p class="section-desc">Real projects from my GitHub alongside a client production build. Everything listed reflects work I actually built or owned.</p>
+        </div>
+
+        <div class="section-body">
+          <article class="case-study" aria-labelledby="case-study-title">
+            <div class="case-study-header">
+              <div>
+                <p class="case-study-kicker">Client Case Study</p>
+                <h3 id="case-study-title" class="case-study-title">Coaching Platform</h3>
+              </div>
+              <span class="status-badge status-badge-accent">Client Project · Live · Private Repo</span>
+            </div>
+
+            <p class="case-study-summary">A live web coaching platform built for a client using AI-assisted development. Presented as client work rather than a personal product; source code remains private to the client.</p>
+
+            <div class="case-study-grid">
+              <div class="case-study-block">
+                <h4 class="case-study-subhead">Ownership &amp; Architecture</h4>
+                <p>Owned architecture decisions across authentication, video storage, and payment integration, as well as end-to-end debugging before and after launch.</p>
+              </div>
+              <div class="case-study-block">
+                <h4 class="case-study-subhead">Bug Caught &amp; Key Lesson</h4>
+                <p>Caught a signed-URL expiry bug where the expiry duration was passed as a string instead of a number—causing signed URLs to never expire and risking exposure of paid videos. Main lesson: test thoroughly after every stage of development, because bugs compound quickly when verification is deferred to the end.</p>
+              </div>
+            </div>
+
+            <div class="case-study-footer">
+              <ul class="tech-list" aria-label="Technologies used in Coaching Platform">
+                <li class="tech-tag">Next.js</li>
+              <li class="tech-tag">Cloudflare R2</li>
+              <li class="tech-tag">Cloudflare Workers</li>
+              <li class="tech-tag">Supabase Auth</li>
+              <li class="tech-tag">Razorpay</li>
+              </ul>
+              <div class="case-study-meta">
+                <span class="private-note"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private client repository</span></span>
+                <span class="placeholder-pill" title="Add live URL in content/projects.json once approved by client">
+                Live link pending client approval
+              </span>
+              </div>
+            </div>
+          </article>
+
+          <div class="projects-grid">
+            <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-title-row">
+                <h3 class="project-title">dsa-cpp</h3>
+                <span class="status-badge">Active · Primary</span>
+              </div>
+              <p class="project-summary">My primary active repository for Data Structures and Algorithms in C++.</p>
+              <p class="project-detail">Covers C++ fundamentals, math utilities, pattern logic, and structured problem solving—expanding into STL, core data structures, and algorithmic patterns with approach and complexity notes.</p>
+            </div>
+
+            <div class="project-card-bottom">
+              <ul class="tech-list" aria-label="Technologies used in dsa-cpp">
+                <li class="tech-tag">C++</li>
+                <li class="tech-tag">Git</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/kamaleshpaldev/dsa-cpp" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View dsa-cpp source code on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span>Source</span>
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-title-row">
+                <h3 class="project-title">gigscore</h3>
+                <span class="status-badge">Prototype</span>
+              </div>
+              <p class="project-summary">Full-stack alternative credit-scoring infrastructure prototype for Indian gig workers (synthetic data only; not for real lending).</p>
+              <p class="project-detail">Explores a FastAPI backend, a mock Account Aggregator consent workflow, an isotonic-calibrated monotonic XGBoost model with SHAP explanations, Docker setup, and an integrated multi-view web interface.</p>
+            </div>
+
+            <div class="project-card-bottom">
+              <ul class="tech-list" aria-label="Technologies used in gigscore">
+                <li class="tech-tag">Python</li>
+                <li class="tech-tag">FastAPI</li>
+                <li class="tech-tag">JavaScript</li>
+                <li class="tech-tag">HTML</li>
+                <li class="tech-tag">Docker</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/kamaleshpaldev/gigscore" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View gigscore source code on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span>Source</span>
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-title-row">
+                <h3 class="project-title">ananya-portfolio</h3>
+                <span class="status-badge">Deployed</span>
+              </div>
+              <p class="project-summary">Custom static portfolio website built for a Chartered Accountancy finalist.</p>
+              <p class="project-detail">Focuses on clean responsive layout and domain-specific interactive browser tools, including a tax regime comparator and an audit materiality matrix built with vanilla web technologies.</p>
+            </div>
+
+            <div class="project-card-bottom">
+              <ul class="tech-list" aria-label="Technologies used in ananya-portfolio">
+                <li class="tech-tag">HTML</li>
+                <li class="tech-tag">CSS</li>
+                <li class="tech-tag">JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/kamaleshpaldev/ananya-portfolio" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View ananya-portfolio source code on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span>Source</span>
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a href="https://ananya-portfolio-sigma.vercel.app" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open live demo for ananya-portfolio">
+                  <span>Live Demo</span>
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-title-row">
+                <h3 class="project-title">linux-mastery</h3>
+                <span class="status-badge">In Progress</span>
+              </div>
+              <p class="project-summary">Day-to-day Linux working notes, command references, and debugging logs.</p>
+              <p class="project-detail">Documents environment setup, shell basics, filesystem navigation, and permissions, with a planned structure for process monitoring, shell scripting, networking fundamentals, and root-cause fix logs.</p>
+            </div>
+
+            <div class="project-card-bottom">
+              <ul class="tech-list" aria-label="Technologies used in linux-mastery">
+                <li class="tech-tag">Linux</li>
+                <li class="tech-tag">Shell</li>
+                <li class="tech-tag">Markdown</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/kamaleshpaldev/linux-mastery" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View linux-mastery source code on GitHub">
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span>Source</span>
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                
+              </div>
+            </div>
+          </article>
+          </div>
+
+          <div class="section-footer-link">
+            <a href="https://github.com/kamaleshpaldev?tab=repositories" class="text-link text-link-strong" target="_blank" rel="noopener noreferrer">
+              <span>View all repositories on GitHub</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="problem-solving" class="section reveal" aria-labelledby="dsa-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <p class="section-index" aria-hidden="true">04</p>
+          <h2 id="dsa-heading" class="section-title">Problem Solving</h2>
+          <p class="section-desc">Consistent DSA practice in C++ with written approaches and complexity analysis.</p>
+        </div>
+
+        <div class="section-body">
+          <div class="dsa-overview">
+            <div class="dsa-copy">
+              <p>I practice Data Structures and Algorithms in C++ to build reliable algorithmic thinking. Every committed solution includes the reasoning behind the approach along with time and space complexity analysis.</p>
+              <ul class="dsa-workflow">
+                <li>Write clean C++ implementations from first principles</li>
+              <li>Document the approach before optimizing</li>
+              <li>Record time and space complexity for every solution</li>
+              </ul>
+            </div>
+
+            <div class="dsa-panel">
+              <div class="dsa-stat">
+              <span class="dsa-stat-label">Progress Log</span>
+              <span class="dsa-stat-value">Tracked in <code>dsa-cpp</code></span>
+            </div>
+              <a href="https://github.com/kamaleshpaldev/dsa-cpp" class="btn btn-secondary dsa-repo-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                <span>Open dsa-cpp</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="topics-wrapper">
+            <div class="topics-header">
+              <h3 class="topics-title">Topics Checklist</h3>
+              <p class="topics-legend" aria-label="Status legend">
+                <span><span aria-hidden="true">✓</span> Covered</span>
+                <span><span aria-hidden="true">→</span> In progress</span>
+                <span><span aria-hidden="true">○</span> Planned</span>
+              </p>
+            </div>
+
+            <ul class="topics-grid">
+              <li class="topic-item topic-done">
+              <span class="topic-indicator" aria-hidden="true">✓</span>
+              <span class="topic-name">C++ Fundamentals &amp; Basic Math</span>
+              <span class="topic-status">Covered</span>
+            </li>
+            <li class="topic-item topic-done">
+              <span class="topic-indicator" aria-hidden="true">✓</span>
+              <span class="topic-name">Loops &amp; Pattern Logic</span>
+              <span class="topic-status">Covered</span>
+            </li>
+            <li class="topic-item topic-active">
+              <span class="topic-indicator" aria-hidden="true">→</span>
+              <span class="topic-name">C++ STL Essentials</span>
+              <span class="topic-status">In progress</span>
+            </li>
+            <li class="topic-item topic-active">
+              <span class="topic-indicator" aria-hidden="true">→</span>
+              <span class="topic-name">Arrays &amp; Strings</span>
+              <span class="topic-status">In progress</span>
+            </li>
+            <li class="topic-item topic-active">
+              <span class="topic-indicator" aria-hidden="true">→</span>
+              <span class="topic-name">Hashing &amp; Frequency Maps</span>
+              <span class="topic-status">In progress</span>
+            </li>
+            <li class="topic-item topic-active">
+              <span class="topic-indicator" aria-hidden="true">→</span>
+              <span class="topic-name">Two Pointers &amp; Sliding Window</span>
+              <span class="topic-status">In progress</span>
+            </li>
+            <li class="topic-item topic-planned">
+              <span class="topic-indicator" aria-hidden="true">○</span>
+              <span class="topic-name">Sorting &amp; Binary Search</span>
+              <span class="topic-status">Planned</span>
+            </li>
+            <li class="topic-item topic-planned">
+              <span class="topic-indicator" aria-hidden="true">○</span>
+              <span class="topic-name">Recursion &amp; Backtracking</span>
+              <span class="topic-status">Planned</span>
+            </li>
+            <li class="topic-item topic-planned">
+              <span class="topic-indicator" aria-hidden="true">○</span>
+              <span class="topic-name">Linked Lists, Stacks &amp; Queues</span>
+              <span class="topic-status">Planned</span>
+            </li>
+            <li class="topic-item topic-planned">
+              <span class="topic-indicator" aria-hidden="true">○</span>
+              <span class="topic-name">Trees, Graphs &amp; Dynamic Programming</span>
+              <span class="topic-status">Planned</span>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="notes" class="section reveal" aria-labelledby="notes-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <p class="section-index" aria-hidden="true">05</p>
+          <h2 id="notes-heading" class="section-title">Technical Notes</h2>
+          <p class="section-desc">Short engineering write-ups, debugging stories, and DSA pattern breakdowns as I publish them.</p>
+        </div>
+
+        <div class="section-body">
+          <div class="notes-empty">
+            <div class="notes-empty-header">
+              <h3 class="notes-empty-title">First notes are in draft</h3>
+              <span class="status-badge">In Preparation</span>
+            </div>
+            <p class="notes-empty-desc">I publish write-ups only after testing and verifying the technical details. Planned topics include:</p>
+            <ul class="notes-planned-list">
+              <li>Debugging a signed-URL expiry bug on Cloudflare R2 (string vs. number expiry pitfall)</li>
+              <li>Complexity notes and pattern takeaways from practicing DSA in C++</li>
+              <li>Practical Linux workflow lessons from my daily setup</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section reveal" aria-labelledby="contact-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <p class="section-index" aria-hidden="true">06</p>
+          <h2 id="contact-heading" class="section-title">Contact</h2>
+        </div>
+
+        <div class="section-body">
+          <p class="contact-intro">Open to connecting with fellow students, engineers, hackathon teammates, and teams offering learning or internship opportunities.</p>
+
+          <ul class="contact-list">
+            <li class="contact-row">
+              <span class="contact-label">Email</span>
+              <div class="contact-value-group">
+                <a href="mailto:kamalesh.pal.dev@gmail.com" class="contact-link">
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span>kamalesh.pal.dev@gmail.com</span>
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy-email="kamalesh.pal.dev@gmail.com"
+                  aria-label="Copy email address kamalesh.pal.dev@gmail.com"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-btn-text">Copy</span>
+                </button>
+              </div>
+            </li>
+
+            <li class="contact-row">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/kamaleshpaldev" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                <span>github.com/kamaleshpaldev</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </li>
+
+            <li class="contact-row">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/kamaleshpal-cse/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                <span>linkedin.com/in/kamaleshpal-cse</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </li>
+          </ul>
+          <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="copyright-year">2026</span> Kamalesh Pal</p>
+
+      <div class="footer-links">
+        <a href="https://github.com/kamaleshpaldev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kamaleshpal-cse/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top" class="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
+

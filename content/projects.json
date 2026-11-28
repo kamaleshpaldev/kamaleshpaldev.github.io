@@ -1,0 +1,77 @@
+{
+  "heading": "Selected Work",
+  "intro": "Real projects from my GitHub alongside a client production build. Everything listed reflects work I actually built or owned.",
+  "clientCaseStudy": {
+    "name": "Coaching Platform",
+    "badge": "Client Project · Live · Private Repo",
+    "summary": "A live web coaching platform built for a client using AI-assisted development. Presented as client work rather than a personal product; source code remains private to the client.",
+    "disclosure": "Built with AI-assisted development. Repository is private because it is the client's product.",
+    "owned": "Owned architecture decisions across authentication, video storage, and payment integration, as well as end-to-end debugging before and after launch.",
+    "bugAndLesson": "Caught a signed-URL expiry bug where the expiry duration was passed as a string instead of a number—causing signed URLs to never expire and risking exposure of paid videos. Main lesson: test thoroughly after every stage of development, because bugs compound quickly when verification is deferred to the end.",
+    "technologies": [
+      "Next.js",
+      "Cloudflare R2",
+      "Cloudflare Workers",
+      "Supabase Auth",
+      "Razorpay"
+    ],
+    "liveUrl": "",
+    "liveUrlPlaceholderLabel": "Live link pending client approval"
+  },
+  "repositories": [
+    {
+      "name": "dsa-cpp",
+      "status": "Active · Primary",
+      "summary": "My primary active repository for Data Structures and Algorithms in C++.",
+      "explores": "Covers C++ fundamentals, math utilities, pattern logic, and structured problem solving—expanding into STL, core data structures, and algorithmic patterns with approach and complexity notes.",
+      "technologies": [
+        "C++",
+        "Git"
+      ],
+      "repoUrl": "https://github.com/kamaleshpaldev/dsa-cpp",
+      "liveUrl": ""
+    },
+    {
+      "name": "gigscore",
+      "status": "Prototype",
+      "summary": "Full-stack alternative credit-scoring infrastructure prototype for Indian gig workers (synthetic data only; not for real lending).",
+      "explores": "Explores a FastAPI backend, a mock Account Aggregator consent workflow, an isotonic-calibrated monotonic XGBoost model with SHAP explanations, Docker setup, and an integrated multi-view web interface.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "HTML",
+        "Docker"
+      ],
+      "repoUrl": "https://github.com/kamaleshpaldev/gigscore",
+      "liveUrl": ""
+    },
+    {
+      "name": "ananya-portfolio",
+      "status": "Deployed",
+      "summary": "Custom static portfolio website built for a Chartered Accountancy finalist.",
+      "explores": "Focuses on clean responsive layout and domain-specific interactive browser tools, including a tax regime comparator and an audit materiality matrix built with vanilla web technologies.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "repoUrl": "https://github.com/kamaleshpaldev/ananya-portfolio",
+      "liveUrl": "https://ananya-portfolio-sigma.vercel.app"
+    },
+    {
+      "name": "linux-mastery",
+      "status": "In Progress",
+      "summary": "Day-to-day Linux working notes, command references, and debugging logs.",
+      "explores": "Documents environment setup, shell basics, filesystem navigation, and permissions, with a planned structure for process monitoring, shell scripting, networking fundamentals, and root-cause fix logs.",
+      "technologies": [
+        "Linux",
+        "Shell",
+        "Markdown"
+      ],
+      "repoUrl": "https://github.com/kamaleshpaldev/linux-mastery",
+      "liveUrl": ""
+    }
+  ]
+}
+
