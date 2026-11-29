@@ -80,6 +80,7 @@ assert(robots.includes('Sitemap: https://kamaleshpaldev.github.io/sitemap.xml'),
 // 5. Entity rel="me" verification
 assert(/href="https:\/\/github\.com\/kamaleshpaldev"[^>]*rel="[^"]*\bme\b/i.test(html), 'Missing rel="me" on GitHub link');
 assert(/href="https:\/\/www\.linkedin\.com\/in\/kamaleshpal-cse\/"[^>]*rel="[^"]*\bme\b/i.test(html), 'Missing rel="me" on LinkedIn link');
+assert(/href="https:\/\/leetcode\.com\/u\/kamaleshpaldev\/"[^>]*rel="[^"]*\bme\b/i.test(html), 'Missing rel="me" on LeetCode link');
 
 // 6. Structured Data (JSON-LD) Schema.org validation
 const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -115,10 +116,11 @@ if (ldMatch) {
     assert(person.affiliation?.['@type'] === 'EducationalOrganization' && person.affiliation?.name === 'Chandigarh Group of Colleges', 'Person affiliation invalid');
     assert(
       Array.isArray(person.sameAs) &&
-        person.sameAs.length === 2 &&
+        person.sameAs.length === 3 &&
         person.sameAs.includes('https://github.com/kamaleshpaldev') &&
-        person.sameAs.includes('https://www.linkedin.com/in/kamaleshpal-cse/'),
-      'Person sameAs must contain only GitHub and LinkedIn'
+        person.sameAs.includes('https://www.linkedin.com/in/kamaleshpal-cse/') &&
+        person.sameAs.includes('https://leetcode.com/u/kamaleshpaldev/'),
+      'Person sameAs must contain GitHub, LinkedIn, and LeetCode'
     );
     assert(itemList && Array.isArray(itemList.itemListElement) && itemList.itemListElement.length >= 3, 'ItemList missing featured projects');
     assert(

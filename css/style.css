@@ -1833,9 +1833,20 @@ code {
   color: var(--text);
 }
 
+.dsa-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
 .dsa-repo-btn {
   width: 100%;
   border-radius: var(--radius-sm);
+}
+
+.dsa-leetcode-btn:hover {
+  border-color: var(--amber-border);
+  box-shadow: 0 0 22px -8px rgba(251, 191, 36, 0.35);
 }
 
 .topics-wrapper {
@@ -2218,6 +2229,7 @@ code {
 
 .contact-card:nth-child(2) .contact-label { color: var(--green); }
 .contact-card:nth-child(3) .contact-label { color: var(--accent-indigo); }
+.contact-card:nth-child(4) .contact-label { color: var(--amber); }
 
 .contact-link {
   display: inline-flex;
@@ -2272,9 +2284,9 @@ code {
   background-color: var(--accent-soft);
 }
 
-@media (min-width: 780px) {
+@media (min-width: 680px) {
   .contact-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

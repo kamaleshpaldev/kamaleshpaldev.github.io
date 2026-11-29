@@ -6,6 +6,7 @@
 - [Official Website](https://kamaleshpaldev.github.io/): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), first-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India.
 - [GitHub (kamaleshpaldev)](https://github.com/kamaleshpaldev): Public C++ DSA solutions, Python prototypes, Linux notes, and web projects.
 - [LinkedIn](https://www.linkedin.com/in/kamaleshpal-cse/): Professional profile and engineering write-ups.
+- [LeetCode (kamaleshpaldev)](https://leetcode.com/u/kamaleshpaldev/): C++ Data Structures and Algorithms problem-solving profile.
 - [Email](mailto:kamalesh.pal.dev@gmail.com): Public contact email (kamalesh.pal.dev@gmail.com).
 
 ## Featured Public Repositories

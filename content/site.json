@@ -48,6 +48,11 @@
       "handle": "in/kamaleshpal-cse",
       "url": "https://www.linkedin.com/in/kamaleshpal-cse/"
     },
+    "leetcode": {
+      "label": "LeetCode",
+      "handle": "u/kamaleshpaldev",
+      "url": "https://leetcode.com/u/kamaleshpaldev/"
+    },
     "repositoriesUrl": "https://github.com/kamaleshpaldev?tab=repositories"
   },
   "hero": {
@@ -103,7 +108,7 @@
       },
       {
         "question": "Where can I see Kamalesh Pal's code?",
-        "answer": "His public code and DSA solutions are on GitHub at github.com/kamaleshpaldev, and his engineering write-ups are published on LinkedIn and linked in the Writing section of this site."
+        "answer": "His public code and DSA notes are on GitHub at github.com/kamaleshpaldev, his problem-solving profile is on LeetCode at leetcode.com/u/kamaleshpaldev, and his engineering write-ups are on LinkedIn."
       },
       {
         "question": "How can I contact Kamalesh Pal?",
