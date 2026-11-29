@@ -1,27 +1,25 @@
 # Kamalesh Pal (kamaleshpaldev)
 
-> Kamalesh Pal (GitHub: kamaleshpaldev, also found as Kamalesh Pal Dev) is a first-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India. He practices data structures and algorithms in C++, builds full-stack web projects, and works daily with Linux and Git.
+> Kamalesh Pal (GitHub: kamaleshpaldev, also found as Kamalesh Pal Dev) is a B.Tech Computer Science Engineering undergraduate at Chandigarh Group of Colleges, Punjab, India. He practices data structures and algorithms in C++, builds full-stack and backend web projects with Python and JavaScript, and documents his Linux and coding progress on GitHub, LinkedIn, and LeetCode.
 
 ## Official Profiles
-- [Official Website](https://kamaleshpaldev.github.io/): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), first-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India.
+- [Official Website](https://kamaleshpaldev.github.io/): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab, India.
 - [GitHub (kamaleshpaldev)](https://github.com/kamaleshpaldev): Public C++ DSA solutions, Python prototypes, Linux notes, and web projects.
 - [LinkedIn](https://www.linkedin.com/in/kamaleshpal-cse/): Professional profile and engineering write-ups.
 - [LeetCode (kamaleshpaldev)](https://leetcode.com/u/kamaleshpaldev/): C++ Data Structures and Algorithms problem-solving profile.
 - [Email](mailto:kamalesh.pal.dev@gmail.com): Public contact email (kamalesh.pal.dev@gmail.com).
 
-## Featured Public Repositories
-- [dsa-cpp](https://github.com/kamaleshpaldev/dsa-cpp): My primary active repository for Data Structures and Algorithms in C++. (Active · Primary)
-- [gigscore](https://github.com/kamaleshpaldev/gigscore): Full-stack alternative credit-scoring infrastructure prototype for Indian gig workers (synthetic data only; not for real lending). (Prototype)
-- [ananya-portfolio](https://github.com/kamaleshpaldev/ananya-portfolio): Custom static portfolio website built for a Chartered Accountancy finalist. (Deployed) — [Live Demo](https://ananya-portfolio-sigma.vercel.app)
-- [linux-mastery](https://github.com/kamaleshpaldev/linux-mastery): Day-to-day Linux working notes, command references, and debugging logs. (In Progress)
+## Project Breakdowns
+- [Coaching Platform Case Study](https://kamaleshpaldev.github.io/projects/coaching-platform/): Client project (live, private repository) built with AI-assisted development using Next.js, Cloudflare R2/Workers, Supabase Auth, and Razorpay. Owned architecture decisions and debugging, including catching a signed-URL expiry bug (expiry passed as a string instead of a number).
+- [dsa-cpp](https://kamaleshpaldev.github.io/projects/dsa-cpp/): My primary active repository for Data Structures and Algorithms in C++. (Active · Primary) — [GitHub](https://github.com/kamaleshpaldev/dsa-cpp)
+- [gigscore](https://kamaleshpaldev.github.io/projects/gigscore/): Full-stack alternative credit-scoring infrastructure prototype for Indian gig workers (synthetic data only; not for real lending). (Prototype) — [GitHub](https://github.com/kamaleshpaldev/gigscore)
+- [ananya-portfolio](https://kamaleshpaldev.github.io/projects/ananya-portfolio/): Custom static portfolio website built for a Chartered Accountancy finalist. (Deployed) — [GitHub](https://github.com/kamaleshpaldev/ananya-portfolio) · [Live Demo](https://ananya-portfolio-sigma.vercel.app)
+- [linux-mastery](https://kamaleshpaldev.github.io/projects/linux-mastery/): Day-to-day Linux working notes, command references, and debugging logs. (In Progress) — [GitHub](https://github.com/kamaleshpaldev/linux-mastery)
 
-## Client Work Disclosure
-- Coaching Platform (Client project, live, private repository): Built for a client using AI-assisted development with Next.js, Cloudflare R2/Workers, Supabase Auth, and Razorpay. Kamalesh Pal owned architecture decisions and debugging, including catching a signed-URL expiry bug where expiry was passed as a string instead of a number.
-
-## Site Sections
+## Homepage Sections
 - [About & Quick Answers](https://kamaleshpaldev.github.io/#about): Background, education at Chandigarh Group of Colleges, and concise Q&A.
-- [Currently Exploring](https://kamaleshpaldev.github.io/#exploring): Active tools (C++, Git, Linux), learning areas, and topics being explored.
+- [Currently Exploring](https://kamaleshpaldev.github.io/#exploring): Active tools (C++, Git, Linux, Python), learning areas, and topics being explored.
 - [Selected Work](https://kamaleshpaldev.github.io/#projects): Client case study and selected public GitHub repositories.
-- [Problem Solving](https://kamaleshpaldev.github.io/#problem-solving): C++ DSA workflow and topics checklist linked to dsa-cpp.
+- [Problem Solving](https://kamaleshpaldev.github.io/#problem-solving): C++ DSA workflow, topics checklist, and LeetCode profile.
 - [Writing](https://kamaleshpaldev.github.io/#writing): Engineering write-ups published on LinkedIn.
-- [Contact](https://kamaleshpaldev.github.io/#contact): Direct email, GitHub, and LinkedIn links.
+- [Contact](https://kamaleshpaldev.github.io/#contact): Direct email, GitHub, LinkedIn, and LeetCode links.

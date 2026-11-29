@@ -2397,6 +2397,203 @@ code {
 }
 
 /* ==========================================================================
+   Dedicated Project Breakdown Pages (/projects/<slug>/)
+   ========================================================================== */
+
+.project-page {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 1.65rem;
+}
+
+.breadcrumbs a {
+  color: var(--text-secondary);
+  transition: color 150ms ease;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent-bright);
+}
+
+.breadcrumbs .crumb-sep {
+  color: var(--border-strong);
+}
+
+.project-hero {
+  padding-bottom: 2rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.project-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.project-page-lead {
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 66ch;
+  margin-bottom: 1.5rem;
+}
+
+.project-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.project-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.project-section-card {
+  padding: 1.55rem 1.65rem;
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.project-section-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.project-section-card p {
+  font-size: 0.96rem;
+  line-height: 1.74;
+  color: var(--text-secondary);
+}
+
+.project-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-bullet-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.project-bullet-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+}
+
+.project-section-wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 760px) {
+  .project-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.related-projects {
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.related-projects h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.1rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 180ms ease, transform 180ms var(--ease);
+}
+
+.related-card:hover,
+.related-card:focus-visible {
+  border-color: var(--accent-bright);
+  transform: translateY(-2px);
+}
+
+.related-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.related-card-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+@media (min-width: 680px) {
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-card-link-detail {
+  color: var(--text);
+}
+
+.project-card-link-detail:hover {
+  color: var(--accent-bright);
+}
+
+/* ==========================================================================
    Subtle Entrance & Scroll Reveal (Progressive Enhancement)
    ========================================================================== */
 

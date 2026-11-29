@@ -1,22 +1,28 @@
-# Allow search engines and AI crawlers; do not block CSS or JS assets.
+# Traditional search indexing crawlers
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
+# AI search and citation retrieval crawlers
 User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+# AI model training crawlers (currently allowed; change to Disallow: / if you ever want to opt out of training while keeping search indexing)
+User-agent: GPTBot
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
+# Default rule for all other crawlers (do not block CSS/JS assets)
 User-agent: *
 Allow: /
 

@@ -2,6 +2,7 @@
   "heading": "Selected Work",
   "intro": "Real projects from my GitHub alongside a client production build. Everything listed reflects work I actually built or owned.",
   "clientCaseStudy": {
+    "slug": "coaching-platform",
     "name": "Coaching Platform",
     "badge": "Client Project · Live · Private Repo",
     "summary": "A live web coaching platform built for a client using AI-assisted development. Presented as client work rather than a personal product; source code remains private to the client.",
@@ -15,10 +16,26 @@
       "Supabase Auth",
       "Razorpay"
     ],
-    "liveUrl": ""
+    "liveUrl": "",
+    "page": {
+      "seoTitle": "Coaching Platform Case Study | Kamalesh Pal (kamaleshpaldev)",
+      "seoDescription": "Architecture decisions, AI-assisted development workflow, and signed-URL expiry debugging lessons from a live client coaching platform built by Kamalesh Pal.",
+      "motivation": "A client needed a live web platform to deliver paid coaching content with user authentication, protected video delivery, and online payments.",
+      "howItWorks": "The frontend and application routes run on Next.js, user authentication is handled through Supabase Auth, paid video assets are stored in Cloudflare R2 and served behind Cloudflare Workers using time-limited signed URLs, and checkout flows integrate Razorpay.",
+      "role": "Built for a client using AI-assisted development. Kamalesh Pal owned architecture decisions across the stack and led end-to-end debugging across authentication, storage access control, and payment integration. Source code remains private to the client.",
+      "challenges": [
+        "Caught a production-critical signed-URL expiry bug where the expiry duration was passed as a string instead of a number, causing signed URLs to never expire and risking unauthorized access to paid videos.",
+        "Coordinating multiple external services (Supabase Auth, Cloudflare R2/Workers, and Razorpay) required careful verification at each boundary."
+      ],
+      "lessons": [
+        "Test after every stage of development instead of deferring verification to the end—bugs compound quickly when integration tests wait until launch.",
+        "Never assume AI-generated integration code handles security-sensitive types (like numeric expiry timestamps) safely; inspect and verify boundary behavior directly."
+      ]
+    }
   },
   "repositories": [
     {
+      "slug": "dsa-cpp",
       "name": "dsa-cpp",
       "status": "Active · Primary",
       "summary": "My primary active repository for Data Structures and Algorithms in C++.",
@@ -28,9 +45,26 @@
         "Git"
       ],
       "repoUrl": "https://github.com/kamaleshpaldev/dsa-cpp",
-      "liveUrl": ""
+      "liveUrl": "",
+      "programmingLanguage": "C++",
+      "page": {
+        "seoTitle": "dsa-cpp — Data Structures & Algorithms in C++ | Kamalesh Pal",
+        "seoDescription": "Kamalesh Pal's primary C++ Data Structures and Algorithms repository (dsa-cpp), covering fundamentals, math utilities, patterns, and complexity analysis.",
+        "motivation": "Build reliable algorithmic thinking and strong computer science fundamentals in C++ rather than memorizing isolated solutions.",
+        "howItWorks": "The repository is organized by progression—currently containing cpp-fundamentals (basics, Basic_maths utilities such as GCD/LCM/primes/Armstrong/palindromes, and 22 pattern-logic implementations) and structured to expand into STL, core data structures, algorithms, and complexity-documented problem-solving notes.",
+        "role": "Sole author and maintainer, committing solutions directly as I study C++ and practice on LeetCode.",
+        "challenges": [
+          "Maintaining consistency while documenting both the brute-force intuition and optimized approach with time and space complexity.",
+          "Building clean, readable C++ habits early before moving into heavier STL containers and graph/DP topics."
+        ],
+        "lessons": [
+          "Writing down the approach and complexity for every problem exposes gaps in understanding much faster than only aiming for an accepted submission.",
+          "Keeping a clear folder structure makes revisiting patterns practical during later coursework and interview preparation."
+        ]
+      }
     },
     {
+      "slug": "gigscore",
       "name": "gigscore",
       "status": "Prototype",
       "summary": "Full-stack alternative credit-scoring infrastructure prototype for Indian gig workers (synthetic data only; not for real lending).",
@@ -43,9 +77,26 @@
         "Docker"
       ],
       "repoUrl": "https://github.com/kamaleshpaldev/gigscore",
-      "liveUrl": ""
+      "liveUrl": "",
+      "programmingLanguage": "Python",
+      "page": {
+        "seoTitle": "GigScore — Python & FastAPI Credit-Scoring Prototype | Kamalesh Pal",
+        "seoDescription": "Technical breakdown of GigScore, Kamalesh Pal's synthetic-data credit-scoring prototype built with Python, FastAPI, XGBoost, SHAP, and Docker.",
+        "motivation": "Explore how portable alternative credit-scoring infrastructure could evaluate multi-platform gig-worker earnings (synthetic data prototype only; explicitly not for real lending decisions).",
+        "howItWorks": "A Python FastAPI backend serves an integrated multi-view web interface (landing page, demo console, worker passport, lender portal, and model transparency view) alongside interactive OpenAPI docs. A Makefile automates generating 20,000 synthetic profiles, training and calibrating a monotonic XGBoost model with a rule-based fallback and SHAP plain-English explanations, seeding demo personas, and running a Pytest suite.",
+        "role": "Created and structured the prototype repository, backend API workflows, synthetic data pipeline, Docker configuration, and web UI.",
+        "challenges": [
+          "Keeping credit-score explanations transparent and auditable rather than treating the scoring model as a black box.",
+          "Packaging setup, synthetic data generation, training, seeding, and end-to-end testing into reproducible Makefile and Docker commands."
+        ],
+        "lessons": [
+          "Automated setup and acceptance tests (Pytest) make complex multi-stage prototypes far easier to verify and demo reliably.",
+          "Clear disclaimers and model transparency matter whenever experimenting with sensitive domains like credit scoring."
+        ]
+      }
     },
     {
+      "slug": "ananya-portfolio",
       "name": "ananya-portfolio",
       "status": "Deployed",
       "summary": "Custom static portfolio website built for a Chartered Accountancy finalist.",
@@ -56,9 +107,26 @@
         "JavaScript"
       ],
       "repoUrl": "https://github.com/kamaleshpaldev/ananya-portfolio",
-      "liveUrl": "https://ananya-portfolio-sigma.vercel.app"
+      "liveUrl": "https://ananya-portfolio-sigma.vercel.app",
+      "programmingLanguage": "JavaScript",
+      "page": {
+        "seoTitle": "ananya-portfolio — Static Web Portfolio & Calculators | Kamalesh Pal",
+        "seoDescription": "Overview of ananya-portfolio, a deployed static portfolio website built by Kamalesh Pal with HTML, CSS, and JavaScript featuring interactive tax and audit tools.",
+        "motivation": "Build a fast, domain-tailored web portfolio for a Chartered Accountancy finalist that goes beyond a static resume by embedding practical finance and audit calculators.",
+        "howItWorks": "Built cleanly with semantic HTML, modular CSS, and vanilla JavaScript—deployed statically on Vercel. Includes a live New vs. Old Tax Regime comparator, an SA 320 Audit Materiality Matrix tool, a real-time qualification countdown, and a printable in-browser CV view.",
+        "role": "Designed and implemented the frontend layout, interactive calculator logic, styling, and Vercel static deployment.",
+        "challenges": [
+          "Presenting dense finance credentials and interactive calculators cleanly on mobile screens without clutter.",
+          "Implementing responsive interactive tools and print-friendly CV output using plain JavaScript with zero frontend frameworks."
+        ],
+        "lessons": [
+          "Domain-specific interactive tools make a static portfolio immediately more useful and memorable than plain text sections.",
+          "Vanilla HTML, CSS, and JavaScript remain fast, portable, and easy to deploy when requirements do not demand a heavy framework."
+        ]
+      }
     },
     {
+      "slug": "linux-mastery",
       "name": "linux-mastery",
       "status": "In Progress",
       "summary": "Day-to-day Linux working notes, command references, and debugging logs.",
@@ -69,8 +137,21 @@
         "Markdown"
       ],
       "repoUrl": "https://github.com/kamaleshpaldev/linux-mastery",
-      "liveUrl": ""
+      "liveUrl": "",
+      "programmingLanguage": "Shell",
+      "page": {
+        "seoTitle": "linux-mastery — Linux Working Notes & Shell Logs | Kamalesh Pal",
+        "seoDescription": "Kamalesh Pal's ongoing Linux working notes repository covering shell basics, filesystem navigation, permissions, and practical debugging logs.",
+        "motivation": "Learn Linux by using it daily and recording what actually happens underneath—command behavior, permissions, environment configuration, and mistakes debugged along the way.",
+        "howItWorks": "Structured as topic folders in Markdown rather than a copied tutorial. Completed early modules cover initial environment setup, shell basics, and filesystem navigation and permissions (01-setup/, 02-filesystem-navigation/), with planned sections for process monitoring, package management, bash scripting, networking, OverTheWire Bandit writeups, and a debugging log (things-i-broke/).",
+        "role": "Author and maintainer of personal study notes and hands-on Linux troubleshooting documentation.",
+        "challenges": [
+          "Understanding Linux permissions, partitioning, and shell behavior through real mistakes instead of memorizing isolated commands."
+        ],
+        "lessons": [
+          "Writing concise root-cause notes right after breaking and fixing an environment builds practical systems intuition faster than passive reading."
+        ]
+      }
     }
   ]
 }
-

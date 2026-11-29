@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coaching Platform Case Study | Kamalesh Pal (kamaleshpaldev)</title>
+  <meta name="description" content="Architecture decisions, AI-assisted development workflow, and signed-URL expiry debugging lessons from a live client coaching platform built by Kamalesh Pal.">
+  <meta name="author" content="Kamalesh Pal">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#05070b">
+  <link rel="canonical" href="https://kamaleshpaldev.github.io/projects/coaching-platform/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kamalesh Pal">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://kamaleshpaldev.github.io/projects/coaching-platform/">
+  <meta property="og:title" content="Coaching Platform Case Study | Kamalesh Pal (kamaleshpaldev)">
+  <meta property="og:description" content="Architecture decisions, AI-assisted development workflow, and signed-URL expiry debugging lessons from a live client coaching platform built by Kamalesh Pal.">
+  <meta property="og:image" content="https://kamaleshpaldev.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kamalesh Pal — CSE Student | C++ DSA | Full-Stack Builds">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coaching Platform Case Study | Kamalesh Pal (kamaleshpaldev)">
+  <meta name="twitter:description" content="Architecture decisions, AI-assisted development workflow, and signed-URL expiry debugging lessons from a live client coaching platform built by Kamalesh Pal.">
+  <meta name="twitter:image" content="https://kamaleshpaldev.github.io/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="Kamalesh Pal — CSE Student | C++ DSA | Full-Stack Builds">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="../../css/style.css">
+
+  <!-- Structured Data (BreadcrumbList + SoftwareSourceCode / CreativeWork referencing Person @id) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kamaleshpaldev.github.io/projects/coaching-platform/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Kamalesh Pal",
+              "item": "https://kamaleshpaldev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Projects",
+              "item": "https://kamaleshpaldev.github.io/#projects"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Coaching Platform",
+              "item": "https://kamaleshpaldev.github.io/projects/coaching-platform/"
+            }
+          ]
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kamaleshpaldev.github.io/projects/coaching-platform/#project",
+          "name": "Coaching Platform (Client Case Study)",
+          "description": "Architecture decisions, AI-assisted development workflow, and signed-URL expiry debugging lessons from a live client coaching platform built by Kamalesh Pal.",
+          "url": "https://kamaleshpaldev.github.io/projects/coaching-platform/",
+          "keywords": "Next.js, Cloudflare R2, Cloudflare Workers, Supabase Auth, Razorpay",
+          "author": {
+            "@id": "https://kamaleshpaldev.github.io/#person"
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress-bar"></span></div>
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="Kamalesh Pal — Homepage">
+        <span class="brand-mark" aria-hidden="true">KP<span class="brand-dot">.</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Kamalesh Pal</span>
+          <span class="brand-handle">~/kamaleshpaldev</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../../#about" class="nav-link">About</a></li>
+          <li><a href="../../#exploring" class="nav-link">Focus</a></li>
+          <li><a href="../../#projects" class="nav-link is-active">Projects</a></li>
+          <li><a href="../../#problem-solving" class="nav-link">DSA</a></li>
+          <li><a href="../../#writing" class="nav-link">Writing</a></li>
+          <li><a href="../../#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/kamaleshpaldev" class="header-gh" target="_blank" rel="me noopener noreferrer" aria-label="Kamalesh Pal GitHub profile">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="../../" class="mobile-nav-link">Home</a></li>
+          <li><a href="../../#about" class="mobile-nav-link">About</a></li>
+          <li><a href="../../#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="../../#problem-solving" class="mobile-nav-link">Problem Solving</a></li>
+          <li><a href="../../#writing" class="mobile-nav-link">Writing</a></li>
+          <li><a href="../../#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../">Kamalesh Pal</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <a href="../../#projects">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span aria-current="page">Coaching Platform</span>
+      </nav>
+
+      <header class="project-hero">
+        <div class="project-hero-top">
+          <span class="status-badge status-badge-accent">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Client Project · Live · Private Repo</span>
+          </span>
+        </div>
+        <h1 class="project-page-title">Coaching Platform</h1>
+        <p class="project-page-lead">A live web coaching platform built for a client using AI-assisted development. Presented as client work rather than a personal product; source code remains private to the client.</p>
+
+        <ul class="tech-list" aria-label="Technologies used in Coaching Platform">
+          <li class="tech-tag">Next.js</li>
+          <li class="tech-tag">Cloudflare R2</li>
+          <li class="tech-tag">Cloudflare Workers</li>
+          <li class="tech-tag">Supabase Auth</li>
+          <li class="tech-tag">Razorpay</li>
+        </ul>
+
+        <div class="project-page-actions">
+          <span class="private-note"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private client repository</span></span>
+          <a href="../../#projects" class="btn btn-secondary">All Projects</a>
+        </div>
+      </header>
+
+      <div class="project-sections">
+        <section class="project-section-card" aria-labelledby="motivation-heading">
+          <h2 id="motivation-heading">Problem &amp; Motivation</h2>
+          <p>A client needed a live web platform to deliver paid coaching content with user authentication, protected video delivery, and online payments.</p>
+        </section>
+
+        <section class="project-section-card" aria-labelledby="role-heading">
+          <h2 id="role-heading">My Role</h2>
+          <p>Built for a client using AI-assisted development. Kamalesh Pal owned architecture decisions across the stack and led end-to-end debugging across authentication, storage access control, and payment integration. Source code remains private to the client.</p>
+        </section>
+
+        <section class="project-section-card project-section-wide" aria-labelledby="architecture-heading">
+          <h2 id="architecture-heading">How It Works</h2>
+          <p>The frontend and application routes run on Next.js, user authentication is handled through Supabase Auth, paid video assets are stored in Cloudflare R2 and served behind Cloudflare Workers using time-limited signed URLs, and checkout flows integrate Razorpay.</p>
+        </section>
+
+        <section class="project-section-card" aria-labelledby="challenges-heading">
+          <h2 id="challenges-heading">Challenges</h2>
+          <ul class="project-bullet-list">
+            <li>Caught a production-critical signed-URL expiry bug where the expiry duration was passed as a string instead of a number, causing signed URLs to never expire and risking unauthorized access to paid videos.</li>
+            <li>Coordinating multiple external services (Supabase Auth, Cloudflare R2/Workers, and Razorpay) required careful verification at each boundary.</li>
+          </ul>
+        </section>
+
+        <section class="project-section-card" aria-labelledby="lessons-heading">
+          <h2 id="lessons-heading">Lessons Learned</h2>
+          <ul class="project-bullet-list">
+            <li>Test after every stage of development instead of deferring verification to the end—bugs compound quickly when integration tests wait until launch.</li>
+            <li>Never assume AI-generated integration code handles security-sensitive types (like numeric expiry timestamps) safely; inspect and verify boundary behavior directly.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="related-projects" aria-labelledby="related-heading">
+        <h2 id="related-heading">More Projects by Kamalesh Pal</h2>
+        <div class="related-grid">
+          <a href="../dsa-cpp/" class="related-card">
+            <span class="related-card-title">dsa-cpp</span>
+            <span class="related-card-desc">My primary active repository for Data Structures and Algorithms in C++.</span>
+          </a>
+          <a href="../gigscore/" class="related-card">
+            <span class="related-card-title">gigscore</span>
+            <span class="related-card-desc">Full-stack alternative credit-scoring infrastructure prototype for Indian gig workers (synthetic data only; not for real lending).</span>
+          </a>
+          <a href="../ananya-portfolio/" class="related-card">
+            <span class="related-card-title">ananya-portfolio</span>
+            <span class="related-card-desc">Custom static portfolio website built for a Chartered Accountancy finalist.</span>
+          </a>
+          <a href="../linux-mastery/" class="related-card">
+            <span class="related-card-title">linux-mastery</span>
+            <span class="related-card-desc">Day-to-day Linux working notes, command references, and debugging logs.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <p class="footer-copy">&copy; <span id="copyright-year">2026</span> Kamalesh Pal · Kamalesh Pal Dev</p>
+        <a href="https://kamaleshpaldev.github.io/" class="footer-url">kamaleshpaldev.github.io</a>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/kamaleshpaldev" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kamaleshpal-cse/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/u/kamaleshpaldev/" target="_blank" rel="me noopener noreferrer">LeetCode</a>
+        <a href="#top" class="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

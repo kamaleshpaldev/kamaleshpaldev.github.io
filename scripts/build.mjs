@@ -3,8 +3,9 @@
  * Zero-dependency static site builder for Kamalesh Pal's portfolio.
  * Reads structured files from content/ and renders:
  *   - index.html
+ *   - projects/<slug>/index.html (dedicated project breakdown pages)
  *   - 404.html
- *   - sitemap.xml
+ *   - sitemap.xml (real URLs & genuine git/file lastmod dates, no priority/changefreq noise)
  *   - robots.txt
  *   - llms.txt
  *
@@ -13,6 +14,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { writingConfig, posts as writingPosts } from '../content/writing.mjs';
 
@@ -31,6 +33,25 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function getRealLastMod(relFiles) {
+  let latestMs = 0;
+  for (const rel of relFiles) {
+    const full = path.join(ROOT, rel);
+    if (fs.existsSync(full)) {
+      const mtime = fs.statSync(full).mtimeMs;
+      if (mtime > latestMs) latestMs = mtime;
+    }
+  }
+  if (latestMs > 0) {
+    return new Date(latestMs).toISOString().slice(0, 10);
+  }
+  try {
+    return execSync('git log -1 --format=%cs', { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
 }
 
 const ICONS = {
@@ -325,6 +346,10 @@ function renderProjects(site, projects) {
                 ${techTags}
               </ul>
               <div class="project-links">
+                <a href="projects/${escapeHtml(repo.slug)}/" class="project-link project-card-link-detail" aria-label="Read detailed breakdown of ${escapeHtml(repo.name)}">
+                  <span>Read breakdown</span>
+                  <span aria-hidden="true">→</span>
+                </a>
                 <a href="${escapeHtml(repo.repoUrl)}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(repo.name)} source code on GitHub">
                   ${ICONS.github}
                   <span>Source on GitHub</span>
@@ -384,7 +409,13 @@ function renderProjects(site, projects) {
 
           <div class="case-study-footer">
             <span class="private-note">${ICONS.lock}<span>Private client repository</span></span>
-            ${clientLiveControl}
+            <div class="project-links">
+              <a href="projects/${escapeHtml(c.slug)}/" class="project-link project-card-link-detail" aria-label="Read full ${escapeHtml(c.name)} case study">
+                <span>Read full case study</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              ${clientLiveControl}
+            </div>
           </div>
         </article>
 
@@ -661,16 +692,29 @@ function renderFooter(site) {
   </footer>`;
 }
 
-function buildJsonLd(site, projects, today) {
+function buildJsonLd(site, projects, lastMod) {
   const { siteUrl, person, social } = site;
   const canonicalUrl = `${siteUrl}/`;
 
-  const projectItems = projects.repositories.map((repo, index) => ({
+  const allProjects = [
+    {
+      name: projects.clientCaseStudy.name,
+      url: `${canonicalUrl}projects/${projects.clientCaseStudy.slug}/`,
+      description: projects.clientCaseStudy.summary
+    },
+    ...projects.repositories.map((repo) => ({
+      name: repo.name,
+      url: `${canonicalUrl}projects/${repo.slug}/`,
+      description: repo.summary
+    }))
+  ];
+
+  const projectItems = allProjects.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    name: repo.name,
-    url: repo.repoUrl,
-    description: repo.summary
+    name: item.name,
+    url: item.url,
+    description: item.description
   }));
 
   const schema = {
@@ -695,7 +739,7 @@ function buildJsonLd(site, projects, today) {
         name: site.seo.title,
         description: site.seo.description,
         inLanguage: 'en',
-        dateModified: today,
+        dateModified: lastMod,
         isPartOf: {
           '@id': `${canonicalUrl}#website`
         },
@@ -709,6 +753,9 @@ function buildJsonLd(site, projects, today) {
         name: person.name,
         alternateName: person.alternateNames,
         url: canonicalUrl,
+        mainEntityOfPage: {
+          '@id': `${canonicalUrl}#profilepage`
+        },
         image: {
           '@type': 'ImageObject',
           '@id': `${canonicalUrl}#portrait`,
@@ -720,7 +767,7 @@ function buildJsonLd(site, projects, today) {
         email: `mailto:${person.email}`,
         jobTitle: person.jobTitle,
         description:
-          'First-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India, practicing Data Structures and Algorithms in C++ and building full-stack web projects.',
+          'B.Tech Computer Science Engineering undergraduate at Chandigarh Group of Colleges, Punjab, India, practicing Data Structures and Algorithms in C++ and building Python, Linux, and full-stack software projects.',
         affiliation: {
           '@type': 'EducationalOrganization',
           name: person.college,
@@ -736,7 +783,7 @@ function buildJsonLd(site, projects, today) {
       {
         '@type': 'ItemList',
         '@id': `${canonicalUrl}#projects`,
-        name: `Featured Public Repositories by ${person.name}`,
+        name: `Featured Software Projects by ${person.name}`,
         itemListElement: projectItems
       }
     ]
@@ -748,13 +795,219 @@ function buildJsonLd(site, projects, today) {
     .join('\n');
 }
 
+function buildProjectJsonLd(site, entry, canonicalUrl) {
+  const rootUrl = `${site.siteUrl}/`;
+  const isPublicRepo = Boolean(entry.repoUrl);
+  const workNode = isPublicRepo
+    ? {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${canonicalUrl}#project`,
+        name: entry.name,
+        description: entry.page.seoDescription,
+        url: canonicalUrl,
+        codeRepository: entry.repoUrl,
+        programmingLanguage: entry.programmingLanguage || entry.technologies[0],
+        keywords: entry.technologies.join(', '),
+        author: { '@id': `${rootUrl}#person` }
+      }
+    : {
+        '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#project`,
+        name: `${entry.name} (Client Case Study)`,
+        description: entry.page.seoDescription,
+        url: canonicalUrl,
+        keywords: entry.technologies.join(', '),
+        author: { '@id': `${rootUrl}#person` }
+      };
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: site.person.name,
+            item: rootUrl
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Projects',
+            item: `${rootUrl}#projects`
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: entry.name,
+            item: canonicalUrl
+          }
+        ]
+      },
+      workNode
+    ]
+  };
+
+  return JSON.stringify(schema, null, 2)
+    .split('\n')
+    .map((line) => '    ' + line)
+    .join('\n');
+}
+
+function renderProjectPage(site, entry, allEntries, template) {
+  const canonicalUrl = `${site.siteUrl}/projects/${entry.slug}/`;
+  const techList = entry.technologies
+    .map((t) => `<li class="tech-tag">${escapeHtml(t)}</li>`)
+    .join('\n          ');
+
+  const challengesList = entry.page.challenges
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join('\n            ');
+
+  const lessonsList = entry.page.lessons
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join('\n            ');
+
+  const actionButtons = [];
+  if (entry.repoUrl) {
+    actionButtons.push(
+      `<a href="${escapeHtml(entry.repoUrl)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>View ${escapeHtml(entry.name)} on GitHub</span>${ICONS.arrowUpRight}</a>`
+    );
+  } else {
+    actionButtons.push(
+      `<span class="private-note">${ICONS.lock}<span>Private client repository</span></span>`
+    );
+  }
+
+  if (entry.liveUrl) {
+    actionButtons.push(
+      `<a href="${escapeHtml(entry.liveUrl)}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><span>Open Live Demo</span>${ICONS.arrowUpRight}</a>`
+    );
+  }
+
+  if (entry.slug === 'dsa-cpp') {
+    actionButtons.push(
+      `<a href="${escapeHtml(site.social.leetcode.url)}" class="btn btn-secondary" target="_blank" rel="me noopener noreferrer">${ICONS.leetcode}<span>View LeetCode Profile</span>${ICONS.arrowUpRight}</a>`
+    );
+  }
+
+  actionButtons.push(
+    `<a href="../../#projects" class="btn btn-secondary">All Projects</a>`
+  );
+
+  const related = allEntries
+    .filter((other) => other.slug !== entry.slug)
+    .map(
+      (other) => `<a href="../${escapeHtml(other.slug)}/" class="related-card">
+            <span class="related-card-title">${escapeHtml(other.name)}</span>
+            <span class="related-card-desc">${escapeHtml(other.summary)}</span>
+          </a>`
+    )
+    .join('\n          ');
+
+  const statusText = entry.badge || entry.status;
+  const statusCls = entry.badge ? 'status-badge-accent' : getStatusVariant(entry.status);
+
+  const body = `<div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../">${escapeHtml(site.person.name)}</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <a href="../../#projects">Projects</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span aria-current="page">${escapeHtml(entry.name)}</span>
+      </nav>
+
+      <header class="project-hero">
+        <div class="project-hero-top">
+          <span class="status-badge ${statusCls}">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(statusText)}</span>
+          </span>
+        </div>
+        <h1 class="project-page-title">${escapeHtml(entry.name)}</h1>
+        <p class="project-page-lead">${escapeHtml(entry.summary)}</p>
+
+        <ul class="tech-list" aria-label="Technologies used in ${escapeHtml(entry.name)}">
+          ${techList}
+        </ul>
+
+        <div class="project-page-actions">
+          ${actionButtons.join('\n          ')}
+        </div>
+      </header>
+
+      <div class="project-sections">
+        <section class="project-section-card" aria-labelledby="motivation-heading">
+          <h2 id="motivation-heading">Problem &amp; Motivation</h2>
+          <p>${escapeHtml(entry.page.motivation)}</p>
+        </section>
+
+        <section class="project-section-card" aria-labelledby="role-heading">
+          <h2 id="role-heading">My Role</h2>
+          <p>${escapeHtml(entry.page.role)}</p>
+        </section>
+
+        <section class="project-section-card project-section-wide" aria-labelledby="architecture-heading">
+          <h2 id="architecture-heading">How It Works</h2>
+          <p>${escapeHtml(entry.page.howItWorks)}</p>
+        </section>
+
+        <section class="project-section-card" aria-labelledby="challenges-heading">
+          <h2 id="challenges-heading">Challenges</h2>
+          <ul class="project-bullet-list">
+            ${challengesList}
+          </ul>
+        </section>
+
+        <section class="project-section-card" aria-labelledby="lessons-heading">
+          <h2 id="lessons-heading">Lessons Learned</h2>
+          <ul class="project-bullet-list">
+            ${lessonsList}
+          </ul>
+        </section>
+      </div>
+
+      <section class="related-projects" aria-labelledby="related-heading">
+        <h2 id="related-heading">More Projects by ${escapeHtml(site.person.name)}</h2>
+        <div class="related-grid">
+          ${related}
+        </div>
+      </section>
+    </div>`;
+
+  const replacements = {
+    '{{SEO_TITLE}}': escapeHtml(entry.page.seoTitle),
+    '{{SEO_DESCRIPTION}}': escapeHtml(entry.page.seoDescription),
+    '{{PERSON_NAME}}': escapeHtml(site.person.name),
+    '{{HANDLE}}': escapeHtml(site.person.handle),
+    '{{THEME_COLOR}}': escapeHtml(site.themeColor),
+    '{{LOCALE}}': escapeHtml(site.locale),
+    '{{CANONICAL_URL}}': escapeHtml(canonicalUrl),
+    '{{OG_IMAGE}}': escapeHtml(site.seo.ogImage),
+    '{{OG_IMAGE_ALT}}': escapeHtml(site.seo.ogImageAlt),
+    '{{JSON_LD}}': buildProjectJsonLd(site, entry, canonicalUrl),
+    '{{PROJECT_BODY}}': body,
+    '{{FOOTER_SECTION}}': renderFooter(site)
+  };
+
+  let out = template;
+  for (const [token, value] of Object.entries(replacements)) {
+    out = out.split(token).join(value);
+  }
+  return out;
+}
+
 function renderLlmsTxt(site, projects) {
   const { person, social, siteUrl, hero } = site;
   const canonicalUrl = `${siteUrl}/`;
+  const c = projects.clientCaseStudy;
   const repoLines = projects.repositories
     .map(
       (r) =>
-        `- [${r.name}](${r.repoUrl}): ${r.summary} (${r.status})${r.liveUrl ? ` — [Live Demo](${r.liveUrl})` : ''}`
+        `- [${r.name}](${canonicalUrl}projects/${r.slug}/): ${r.summary} (${r.status}) — [GitHub](${r.repoUrl})${r.liveUrl ? ` · [Live Demo](${r.liveUrl})` : ''}`
     )
     .join('\n');
 
@@ -763,25 +1016,23 @@ function renderLlmsTxt(site, projects) {
 > ${hero.atAGlance}
 
 ## Official Profiles
-- [Official Website](${canonicalUrl}): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), first-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India.
+- [Official Website](${canonicalUrl}): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab, India.
 - [GitHub (${person.handle})](${social.github.url}): Public C++ DSA solutions, Python prototypes, Linux notes, and web projects.
 - [LinkedIn](${social.linkedin.url}): Professional profile and engineering write-ups.
 - [LeetCode (${person.handle})](${social.leetcode.url}): C++ Data Structures and Algorithms problem-solving profile.
 - [Email](mailto:${person.email}): Public contact email (${person.email}).
 
-## Featured Public Repositories
+## Project Breakdowns
+- [${c.name} Case Study](${canonicalUrl}projects/${c.slug}/): Client project (live, private repository) built with AI-assisted development using Next.js, Cloudflare R2/Workers, Supabase Auth, and Razorpay. Owned architecture decisions and debugging, including catching a signed-URL expiry bug (expiry passed as a string instead of a number).
 ${repoLines}
 
-## Client Work Disclosure
-- Coaching Platform (Client project, live, private repository): Built for a client using AI-assisted development with Next.js, Cloudflare R2/Workers, Supabase Auth, and Razorpay. Kamalesh Pal owned architecture decisions and debugging, including catching a signed-URL expiry bug where expiry was passed as a string instead of a number.
-
-## Site Sections
+## Homepage Sections
 - [About & Quick Answers](${canonicalUrl}#about): Background, education at Chandigarh Group of Colleges, and concise Q&A.
-- [Currently Exploring](${canonicalUrl}#exploring): Active tools (C++, Git, Linux), learning areas, and topics being explored.
+- [Currently Exploring](${canonicalUrl}#exploring): Active tools (C++, Git, Linux, Python), learning areas, and topics being explored.
 - [Selected Work](${canonicalUrl}#projects): Client case study and selected public GitHub repositories.
-- [Problem Solving](${canonicalUrl}#problem-solving): C++ DSA workflow and topics checklist linked to dsa-cpp.
+- [Problem Solving](${canonicalUrl}#problem-solving): C++ DSA workflow, topics checklist, and LeetCode profile.
 - [Writing](${canonicalUrl}#writing): Engineering write-ups published on LinkedIn.
-- [Contact](${canonicalUrl}#contact): Direct email, GitHub, and LinkedIn links.
+- [Contact](${canonicalUrl}#contact): Direct email, GitHub, LinkedIn, and LeetCode links.
 `;
 }
 
@@ -822,7 +1073,16 @@ function build() {
   const projects = readJson('content/projects.json');
   const dsa = readJson('content/dsa.json');
   const template = fs.readFileSync(path.join(ROOT, 'src/template.html'), 'utf8');
-  const today = new Date().toISOString().slice(0, 10);
+  const projectTemplate = fs.readFileSync(path.join(ROOT, 'src/project-template.html'), 'utf8');
+
+  const homeLastMod = getRealLastMod([
+    'content/site.json',
+    'content/projects.json',
+    'content/dsa.json',
+    'content/writing.mjs',
+    'src/template.html'
+  ]);
+  const projectsLastMod = getRealLastMod(['content/projects.json', 'src/project-template.html']);
 
   const replacements = {
     '{{SEO_TITLE}}': escapeHtml(site.seo.title),
@@ -838,7 +1098,7 @@ function build() {
     '{{OG_DESCRIPTION}}': escapeHtml(site.seo.ogDescription),
     '{{OG_IMAGE}}': escapeHtml(site.seo.ogImage),
     '{{OG_IMAGE_ALT}}': escapeHtml(site.seo.ogImageAlt),
-    '{{JSON_LD}}': buildJsonLd(site, projects, today),
+    '{{JSON_LD}}': buildJsonLd(site, projects, homeLastMod),
     '{{HERO_SECTION}}': renderHero(site),
     '{{ABOUT_SECTION}}': renderAbout(site),
     '{{EXPLORING_SECTION}}': renderExploring(site),
@@ -854,36 +1114,61 @@ function build() {
     html = html.split(token).join(value);
   }
 
+  // Render dedicated static project pages
+  const allProjectEntries = [projects.clientCaseStudy, ...projects.repositories];
+  const projectUrls = [];
+  for (const entry of allProjectEntries) {
+    const outDir = path.join(ROOT, 'projects', entry.slug);
+    fs.mkdirSync(outDir, { recursive: true });
+    const pageHtml = renderProjectPage(site, entry, allProjectEntries, projectTemplate);
+    fs.writeFileSync(path.join(outDir, 'index.html'), pageHtml, 'utf8');
+    projectUrls.push(`${site.siteUrl}/projects/${entry.slug}/`);
+  }
+
+  // Clean sitemap.xml: real HTTPS URLs & genuine lastmod dates only (no priority/changefreq noise)
+  const sitemapEntries = [
+    { loc: `${site.siteUrl}/`, lastmod: homeLastMod },
+    ...projectUrls.map((loc) => ({ loc, lastmod: projectsLastMod }))
+  ]
+    .map(
+      (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+  </url>`
+    )
+    .join('\n');
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${site.siteUrl}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+${sitemapEntries}
 </urlset>
 `;
 
-  const robots = `# Allow search engines and AI crawlers; do not block CSS or JS assets.
+  const robots = `# Traditional search indexing crawlers
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
+# AI search and citation retrieval crawlers
 User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+# AI model training crawlers (currently allowed; change to Disallow: / if you ever want to opt out of training while keeping search indexing)
+User-agent: GPTBot
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
+# Default rule for all other crawlers (do not block CSS/JS assets)
 User-agent: *
 Allow: /
 
@@ -896,7 +1181,9 @@ Sitemap: ${site.siteUrl}/sitemap.xml
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf8');
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), renderLlmsTxt(site, projects), 'utf8');
 
-  console.log('Built index.html, 404.html, sitemap.xml, robots.txt, llms.txt');
+  console.log(
+    `Built index.html, ${allProjectEntries.length} project pages, 404.html, sitemap.xml, robots.txt, llms.txt`
+  );
 }
 
 build();

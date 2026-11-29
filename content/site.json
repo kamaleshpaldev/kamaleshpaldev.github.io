@@ -3,10 +3,10 @@
   "locale": "en_IN",
   "themeColor": "#05070b",
   "seo": {
-    "title": "Kamalesh Pal (kamaleshpaldev) | CS Student & Developer",
-    "description": "Kamalesh Pal (kamaleshpaldev) is a B.Tech CSE student at CGC Punjab practicing C++ DSA and building full-stack web projects. Explore work and notes.",
-    "ogTitle": "Kamalesh Pal (kamaleshpaldev) | CS Student & Developer",
-    "ogDescription": "First-year B.Tech Computer Science student at Chandigarh Group of Colleges practicing C++ DSA and building full-stack web projects.",
+    "title": "Kamalesh Pal (kamaleshpaldev) | CSE Student & Developer",
+    "description": "Official portfolio of Kamalesh Pal (kamaleshpaldev), B.Tech CSE student at CGC Punjab building projects with C++ DSA, Python, Linux, and backend web tech.",
+    "ogTitle": "Kamalesh Pal (kamaleshpaldev) | CSE Student & Developer",
+    "ogDescription": "B.Tech Computer Science Engineering student at Chandigarh Group of Colleges focused on C++ DSA, Python, Linux, and practical software development.",
     "ogImage": "https://kamaleshpaldev.github.io/assets/images/og-card.png",
     "ogImageAlt": "Kamalesh Pal — CSE Student | C++ DSA | Full-Stack Builds"
   },
@@ -32,8 +32,11 @@
     "knowsAbout": [
       "C++",
       "Data Structures and Algorithms",
-      "Software Development",
+      "Python",
       "Linux",
+      "Backend Development",
+      "Software Engineering",
+      "Open Source",
       "Git"
     ]
   },
@@ -61,7 +64,7 @@
     "identityLine": "Computer Science student. DSA in C++. Building real software.",
     "intro": "First-year Computer Science Engineering student focused on problem solving in C++, daily Linux workflows, and shipping practical full-stack web projects. Working steadily toward strong software engineering fundamentals and competitive internships.",
     "atAGlanceLabel": "At a glance",
-    "atAGlance": "Kamalesh Pal (GitHub: kamaleshpaldev, also found as Kamalesh Pal Dev) is a first-year B.Tech Computer Science student at Chandigarh Group of Colleges, Punjab, India. He practices data structures and algorithms in C++, builds full-stack web projects, and works daily with Linux and Git.",
+    "atAGlance": "Kamalesh Pal (GitHub: kamaleshpaldev, also found as Kamalesh Pal Dev) is a B.Tech Computer Science Engineering undergraduate at Chandigarh Group of Colleges, Punjab, India. He practices data structures and algorithms in C++, builds full-stack and backend web projects with Python and JavaScript, and documents his Linux and coding progress on GitHub, LinkedIn, and LeetCode.",
     "metaTags": [
       "C++ & DSA",
       "Full-Stack Web",
