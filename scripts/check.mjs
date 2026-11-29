@@ -53,11 +53,20 @@ for (const page of allPages) {
   assert(!/\{\{[A-Z0-9_]+\}\}/.test(content), `Unreplaced template token in ${page.rel}`);
   assert(!/noindex/i.test(content), `Found noindex in ${page.rel}`);
 
+  // No duplicate IDs and no duplicate critical meta tags
+  const ids = [...content.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+  assert(dupIds.length === 0, `Duplicate HTML id(s) in ${page.rel}: ${dupIds.join(', ')}`);
+  assert((content.match(/<title>/gi) || []).length === 1, `Duplicate or missing <title> in ${page.rel}`);
+  assert((content.match(/<meta\s+name="description"/gi) || []).length === 1, `Duplicate or missing meta description in ${page.rel}`);
+  assert((content.match(/<link\s+rel="canonical"/gi) || []).length === 1, `Duplicate or missing canonical in ${page.rel}`);
+
   // Unique title & meta description
   const tMatch = content.match(/<title>([^<]+)<\/title>/i);
   assert(Boolean(tMatch), `Missing <title> in ${page.rel}`);
   if (tMatch) {
     const title = tMatch[1].trim();
+    assert(!/\bkamlesh\b/i.test(title), `Do not put misspelling "Kamlesh" in <title> of ${page.rel}`);
     assert(!seenTitles.has(title), `Duplicate <title> "${title}" in ${page.rel}`);
     seenTitles.add(title);
   }
@@ -95,6 +104,11 @@ for (const page of allPages) {
       const ld = JSON.parse(ldMatch[1]);
       assert(ld['@context'] === 'https://schema.org', `Invalid @context in ${page.rel}`);
       assert(!ld['@graph']?.some((n) => n['@type'] === 'FAQPage'), `Do not use FAQPage in ${page.rel}`);
+      if (page.rel.startsWith('projects/')) {
+        const types = (ld['@graph'] || []).flatMap((n) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]));
+        assert(types.includes('WebPage'), `Project page ${page.rel} missing WebPage JSON-LD`);
+        assert(types.includes('BreadcrumbList'), `Project page ${page.rel} missing BreadcrumbList JSON-LD`);
+      }
     } catch (e) {
       errors.push(`Invalid JSON-LD JSON in ${page.rel}: ${e.message}`);
     }
@@ -121,6 +135,7 @@ for (const page of allPages) {
 // 2. Homepage-specific SEO & Person schema checks
 assert(html.includes('<h1>') || html.includes('class="hero-title">Kamalesh Pal</h1>'), 'Homepage H1 must contain Kamalesh Pal');
 assert(!/noindex/i.test(html404), 'Found noindex in 404.html');
+assert(html404.includes('href="/css/style.css"') && html404.includes('href="/assets/favicon.svg"'), '404.html must use root-relative /css/style.css and /assets/favicon.svg');
 assert(!/<changefreq>|<priority>/i.test(sitemap), 'sitemap.xml should not contain changefreq or priority tags');
 assert(html.includes('property="og:url" content="https://kamaleshpaldev.github.io/"'), 'og:url must match canonical with trailing slash');
 assert(html.includes('property="og:type" content="profile"'), 'og:type should be profile');
@@ -141,9 +156,11 @@ assert(/href="https:\/\/leetcode\.com\/u\/kamaleshpaldev\/"[^>]*rel="[^"]*\bme\b
 
 // 4. Homepage Person schema strict check
 const homeLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-const byType = (t) => homeLd['@graph'].find((n) => n['@type'] === t);
+const byType = (t) => homeLd['@graph'].find((n) => (Array.isArray(n['@type']) ? n['@type'].includes(t) : n['@type'] === t));
 const person = byType('Person');
+assert(Boolean(byType('WebSite')) && Boolean(byType('WebPage')) && Boolean(byType('ProfilePage')), 'Homepage JSON-LD must include WebSite, ProfilePage, and WebPage');
 assert(person && person.name === 'Kamalesh Pal', 'Person name mismatch');
+assert(!person.alternateName?.some((n) => /kamlesh/i.test(n)), 'Do not put misspelling "Kamlesh" in Person.alternateName');
 assert(!person.alumniOf, 'Do not use alumniOf while currently an undergraduate');
 assert(person.mainEntityOfPage?.['@id'] === 'https://kamaleshpaldev.github.io/#profilepage', 'Person missing mainEntityOfPage');
 assert(
@@ -164,8 +181,7 @@ const forbidden = [
   /os from scratch/i,
   /technical notes/i,
   /in preparation/i,
-  /click here/i,
-  /\bkamlesh\b/i
+  /click here/i
 ];
 for (const page of allPages) {
   const content = fs.readFileSync(path.join(ROOT, page.rel), 'utf8');
@@ -178,7 +194,8 @@ const unmarkedDeadLinks = [...html.matchAll(/<a\b[^>]*href="#"(?![^>]*data-todo=
 assert(unmarkedDeadLinks.length === 0, 'Found unmarked href="#" link without data-todo attribute');
 
 for (const ico of manifest.icons || []) {
-  assert(fs.existsSync(path.join(ROOT, ico.src)), `Missing manifest icon: ${ico.src}`);
+  const relIco = ico.src.replace(/^\//, '');
+  assert(fs.existsSync(path.join(ROOT, relIco)), `Missing manifest icon: ${ico.src}`);
 }
 
 if (warnings.length) {

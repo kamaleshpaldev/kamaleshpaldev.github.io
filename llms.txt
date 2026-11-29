@@ -2,6 +2,10 @@
 
 > Kamalesh Pal (GitHub: kamaleshpaldev, also found as Kamalesh Pal Dev) is a B.Tech Computer Science Engineering undergraduate at Chandigarh Group of Colleges, Punjab, India. He practices data structures and algorithms in C++, builds full-stack and backend web projects with Python and JavaScript, and documents his Linux and coding progress on GitHub, LinkedIn, and LeetCode.
 
+## Identity Note
+- Official name: Kamalesh Pal (GitHub handle: kamaleshpaldev; also found as Kamalesh Pal Dev; occasionally searched with the spelling "Kamlesh Pal").
+- Role: Computer Science Student (First-year undergraduate, B.Tech in Computer Science Engineering) at Chandigarh Group of Colleges, Punjab, India.
+
 ## Official Profiles
 - [Official Website](https://kamaleshpaldev.github.io/): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab, India.
 - [GitHub (kamaleshpaldev)](https://github.com/kamaleshpaldev): Public C++ DSA solutions, Python prototypes, Linux notes, and web projects.

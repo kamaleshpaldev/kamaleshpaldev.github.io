@@ -733,7 +733,7 @@ function buildJsonLd(site, projects, lastMod) {
         }
       },
       {
-        '@type': 'ProfilePage',
+        '@type': ['ProfilePage', 'WebPage'],
         '@id': `${canonicalUrl}#profilepage`,
         url: canonicalUrl,
         name: site.seo.title,
@@ -795,7 +795,7 @@ function buildJsonLd(site, projects, lastMod) {
     .join('\n');
 }
 
-function buildProjectJsonLd(site, entry, canonicalUrl) {
+function buildProjectJsonLd(site, entry, canonicalUrl, lastMod) {
   const rootUrl = `${site.siteUrl}/`;
   const isPublicRepo = Boolean(entry.repoUrl);
   const workNode = isPublicRepo
@@ -823,6 +823,19 @@ function buildProjectJsonLd(site, entry, canonicalUrl) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: entry.page.seoTitle,
+        description: entry.page.seoDescription,
+        inLanguage: 'en',
+        dateModified: lastMod,
+        isPartOf: { '@id': `${rootUrl}#website` },
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        mainEntity: { '@id': `${canonicalUrl}#project` },
+        about: { '@id': `${rootUrl}#person` }
+      },
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
@@ -857,7 +870,7 @@ function buildProjectJsonLd(site, entry, canonicalUrl) {
     .join('\n');
 }
 
-function renderProjectPage(site, entry, allEntries, template) {
+function renderProjectPage(site, entry, allEntries, template, lastMod) {
   const canonicalUrl = `${site.siteUrl}/projects/${entry.slug}/`;
   const techList = entry.technologies
     .map((t) => `<li class="tech-tag">${escapeHtml(t)}</li>`)
@@ -988,7 +1001,7 @@ function renderProjectPage(site, entry, allEntries, template) {
     '{{CANONICAL_URL}}': escapeHtml(canonicalUrl),
     '{{OG_IMAGE}}': escapeHtml(site.seo.ogImage),
     '{{OG_IMAGE_ALT}}': escapeHtml(site.seo.ogImageAlt),
-    '{{JSON_LD}}': buildProjectJsonLd(site, entry, canonicalUrl),
+    '{{JSON_LD}}': buildProjectJsonLd(site, entry, canonicalUrl, lastMod),
     '{{PROJECT_BODY}}': body,
     '{{FOOTER_SECTION}}': renderFooter(site)
   };
@@ -1014,6 +1027,10 @@ function renderLlmsTxt(site, projects) {
   return `# ${person.name} (${person.handle})
 
 > ${hero.atAGlance}
+
+## Identity Note
+- Official name: ${person.name} (GitHub handle: ${person.handle}; also found as Kamalesh Pal Dev; occasionally searched with the spelling "Kamlesh Pal").
+- Role: ${person.jobTitle} (${person.stage}, ${person.degree}) at ${person.college}, ${person.location}.
 
 ## Official Profiles
 - [Official Website](${canonicalUrl}): Portfolio of Kamalesh Pal (kamaleshpaldev / Kamalesh Pal Dev), B.Tech Computer Science Engineering student at Chandigarh Group of Colleges, Punjab, India.
@@ -1046,8 +1063,9 @@ function render404(site) {
   <title>Page Not Found | ${escapeHtml(site.person.name)} (${escapeHtml(site.person.handle)})</title>
   <meta name="description" content="The requested page could not be found on ${escapeHtml(site.person.name)}'s website.">
   <meta name="theme-color" content="${escapeHtml(site.themeColor)}">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <main class="not-found">
@@ -1120,7 +1138,7 @@ function build() {
   for (const entry of allProjectEntries) {
     const outDir = path.join(ROOT, 'projects', entry.slug);
     fs.mkdirSync(outDir, { recursive: true });
-    const pageHtml = renderProjectPage(site, entry, allProjectEntries, projectTemplate);
+    const pageHtml = renderProjectPage(site, entry, allProjectEntries, projectTemplate, projectsLastMod);
     fs.writeFileSync(path.join(outDir, 'index.html'), pageHtml, 'utf8');
     projectUrls.push(`${site.siteUrl}/projects/${entry.slug}/`);
   }
