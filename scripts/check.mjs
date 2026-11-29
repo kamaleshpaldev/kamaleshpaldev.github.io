@@ -96,7 +96,8 @@ for (const page of allPages) {
     }
   }
 
-  // Valid JSON-LD parse
+  // Valid JSON-LD parse & ISO 8601 DateTime check for dateModified
+  const isoDateTimeRx = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
   const ldMatch = content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert(Boolean(ldMatch), `Missing JSON-LD in ${page.rel}`);
   if (ldMatch) {
@@ -104,6 +105,14 @@ for (const page of allPages) {
       const ld = JSON.parse(ldMatch[1]);
       assert(ld['@context'] === 'https://schema.org', `Invalid @context in ${page.rel}`);
       assert(!ld['@graph']?.some((n) => n['@type'] === 'FAQPage'), `Do not use FAQPage in ${page.rel}`);
+      for (const node of ld['@graph'] || []) {
+        if (node.dateModified !== undefined) {
+          assert(
+            typeof node.dateModified === 'string' && isoDateTimeRx.test(node.dateModified),
+            `Invalid ISO 8601 datetime for dateModified "${node.dateModified}" in ${page.rel}`
+          );
+        }
+      }
       if (page.rel.startsWith('projects/')) {
         const types = (ld['@graph'] || []).flatMap((n) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]));
         assert(types.includes('WebPage'), `Project page ${page.rel} missing WebPage JSON-LD`);

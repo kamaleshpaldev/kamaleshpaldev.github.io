@@ -35,23 +35,49 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function formatUtcIsoSeconds(ms) {
+  return new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
 function getRealLastMod(relFiles) {
-  let latestMs = 0;
-  for (const rel of relFiles) {
-    const full = path.join(ROOT, rel);
-    if (fs.existsSync(full)) {
-      const mtime = fs.statSync(full).mtimeMs;
-      if (mtime > latestMs) latestMs = mtime;
+  const existing = relFiles.filter((rel) => fs.existsSync(path.join(ROOT, rel)));
+  const quoted = existing.map((f) => `"${f.replace(/"/g, '\\"')}"`).join(' ');
+
+  // Prefer genuine Git commit ISO 8601 DateTime (with timezone) when source files have no uncommitted edits
+  if (existing.length > 0) {
+    try {
+      const dirty = execSync(`git status --porcelain -- ${quoted}`, {
+        cwd: ROOT,
+        encoding: 'utf8'
+      }).trim();
+
+      if (!dirty) {
+        const gitDate =
+          execSync(`git log -1 --format=%cI -- ${quoted}`, {
+            cwd: ROOT,
+            encoding: 'utf8'
+          }).trim() ||
+          execSync('git log -1 --format=%cI', {
+            cwd: ROOT,
+            encoding: 'utf8'
+          }).trim();
+
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(gitDate)) {
+          return gitDate;
+        }
+      }
+    } catch {
+      // Fall back to real filesystem mtime below
     }
   }
-  if (latestMs > 0) {
-    return new Date(latestMs).toISOString().slice(0, 10);
+
+  let latestMs = 0;
+  for (const rel of existing) {
+    const mtime = fs.statSync(path.join(ROOT, rel)).mtimeMs;
+    if (mtime > latestMs) latestMs = mtime;
   }
-  try {
-    return execSync('git log -1 --format=%cs', { cwd: ROOT, encoding: 'utf8' }).trim();
-  } catch {
-    return new Date().toISOString().slice(0, 10);
-  }
+
+  return latestMs > 0 ? formatUtcIsoSeconds(latestMs) : formatUtcIsoSeconds(Date.now());
 }
 
 const ICONS = {
